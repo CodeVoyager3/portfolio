@@ -55,7 +55,7 @@ export function GitHubProjectCard({ project }: { project: GitHubProject }) {
                     className="group flex flex-col h-full gap-3 p-4 sm:p-5 bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-xl transition-all duration-300 hover:border-black/25 dark:hover:border-white/25 hover:shadow-lg hover:shadow-orange-500/10 dark:hover:shadow-black/40"
                 >
                     <div className="flex items-center justify-between gap-2 min-w-0">
-                        <span className="text-[14px] sm:text-[15px] font-medium text-black dark:text-white truncate">
+                        <span className="text-[15px] sm:text-base font-medium text-black dark:text-white truncate">
                             {project.name}
                         </span>
                         <div className="flex items-center gap-1.5 shrink-0">
@@ -68,7 +68,7 @@ export function GitHubProjectCard({ project }: { project: GitHubProject }) {
                         </div>
                     </div>
 
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed line-clamp-2 grow">
+                    <p className="text-[13px] sm:text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed line-clamp-2 grow">
                         {project.description || "No description provided."}
                     </p>
 

@@ -130,7 +130,7 @@ export function AboutSection() {
                         </h3>
 
                         {/* Bio */}
-                        <p className="text-neutral-600 mb-6 sm:mb-10 dark:text-neutral-400 text-sm sm:text-base leading-relaxed">
+                        <p className="text-neutral-600 mb-6 sm:mb-10 dark:text-neutral-400 text-[15px] sm:text-base leading-relaxed">
                             I&apos;m a full-stack web developer and open-source contributor passionate about building products that make an impact. I enjoy turning rough ideas into clean, scalable applications with a strong focus on usability and real-world value.
                         </p>
                     </div>

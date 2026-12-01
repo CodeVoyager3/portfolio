@@ -10,6 +10,8 @@ import SectionBorder from "@/components/SectionBorder";
 import PageLayout from "@/components/PageLayout";
 import { SplashManager } from "@/components/splash-manager"; // <-- Import the new wrapper
 import { Marquee } from "@/components/motion/marquee";
+import { hackathonWins } from "@/lib/hackathons";
+import { fetchLinkedInEmbedsForUrls } from "@/lib/linkedin-embed";
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +38,9 @@ function AnnouncementStrip() {
 }
 
 export default async function Home() {
+  const featuredUrls = hackathonWins.slice(0, 2).map((w) => w.url);
+  const hackathonEmbeds = await fetchLinkedInEmbedsForUrls(featuredUrls);
+
   return (
     <SplashManager>
       <PageLayout>
@@ -48,7 +53,7 @@ export default async function Home() {
         <SectionBorder />
         <AboutSection />
         <SectionBorder />
-        <HackathonsSection />
+        <HackathonsSection embeds={hackathonEmbeds} />
         <SectionBorder />
         <GitHubActivitySection />
         <SectionBorder />

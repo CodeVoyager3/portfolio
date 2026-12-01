@@ -31,7 +31,7 @@ export function PersonalLifeSection() {
                         <div className="flex flex-col gap-5 p-5 sm:p-6">
                             <div className="flex flex-col gap-2">
                                 <h3 className="text-base sm:text-lg font-semibold text-black/90 dark:text-white">Football</h3>
-                                <p className="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                                <p className="max-w-3xl text-[15px] sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                                     Outside of work, I play and follow football, with a particular interest in the UEFA Champions League. The
                                     sport&apos;s emphasis on tactics, discipline and performance under pressure strongly informs how I approach
                                     engineering problems.
@@ -47,7 +47,7 @@ export function PersonalLifeSection() {
                                         <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-600 dark:text-orange-400">
                                             {p.title}
                                         </span>
-                                        <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">{p.body}</p>
+                                        <p className="text-[13px] sm:text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">{p.body}</p>
                                     </div>
                                 ))}
                             </div>

@@ -50,7 +50,7 @@ export function HeroSection() {
                     {/* Quote on top of everything */}
                     <div className="absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-6">
                         <p
-                            className="text-white text-base sm:text-2xl md:text-3xl italic font-(family-name:--font-instrument-serif) text-center font-medium max-w-xl"
+                            className="text-white text-base sm:text-2xl md:text-3xl italic font-(family-name:--font-instrument-serif) text-center font-medium max-w-2xl"
                             style={{ textShadow: "0 2px 16px rgba(0,0,0,0.8), 0 0 60px rgba(0,0,0,0.5)" }}
                         >
                             &ldquo;I&apos;m just a Techie, who loves to build, break and fix things&rdquo;
@@ -61,9 +61,9 @@ export function HeroSection() {
 
             {/* Profile Image & Spotify Widget - overlapping banner */}
             <BlurFade delay={0.1} inView={false}>
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-4">
+                <div className="flex flex-row items-end justify-between gap-2.5 sm:gap-4 mb-4">
                     {/* Circular Profile Picture with Spotify Status */}
-                    <div className="relative shrink-0 -mt-12 sm:-mt-16">
+                    <div className="relative shrink-0 -mt-11 sm:-mt-16">
                         {/* Circular Profile Avatar with Green Border when playing */}
                         <div
                             className={`w-20 h-20 sm:w-28 sm:h-28 relative z-10 rounded-full overflow-hidden bg-cover bg-center shrink-0 transition-all duration-500 shadow-lg ${
@@ -88,7 +88,7 @@ export function HeroSection() {
                     </div>
 
                     {/* Right side: Spotify Live Track Widget */}
-                    <div className="w-full sm:w-auto mb-0.5 sm:mb-1">
+                    <div className="min-w-0 flex justify-end mb-0.5 sm:mb-1">
                         <SpotifyHeroWidget
                             data={spotify.data}
                             isPlaying={spotify.isPlaying}
@@ -102,7 +102,7 @@ export function HeroSection() {
             <BlurFade delay={0.15} inView={false}>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center w-full mb-1">
                     <div>
-                        <h1 className="font-(family-name:--font-instrument-serif) italic text-2xl sm:text-4xl tracking-[0.01em] font-medium mb-0 text-black dark:text-white">
+                        <h1 className="font-(family-name:--font-instrument-serif) italic text-[28px] sm:text-4xl tracking-[0.01em] font-medium mb-0 text-black dark:text-white leading-tight">
                             Amritesh Kumar Rai
                         </h1>
                         <div className="flex items-center gap-1.5 sm:gap-2 mt-2 flex-wrap">
@@ -138,26 +138,26 @@ export function HeroSection() {
 
             {/* Bio - full width */}
             <BlurFade delay={0.25} inView={false}>
-                <p className="text-neutral-600 dark:text-neutral-400 text-sm sm:text-base leading-relaxed mb-4 sm:mb-6 mt-5 sm:mt-8">
+                <p className="text-neutral-600 dark:text-neutral-400 text-[15px] sm:text-base leading-relaxed mb-4 sm:mb-6 mt-5 sm:mt-8">
                     I love building interactive web experiences with TypeScript, React, Next.js, and PostgreSQL. I focus heavily on creating clean, intuitive interfaces while also making sure the backend is solid and scalable. Lately, I've been exploring Generative AI and how it can be integrated into modern applications.
                 </p>
             </BlurFade>
 
             {/* Live status line */}
             <BlurFade delay={0.3} inView={false}>
-                <TextShimmer active duration={2.4} as="p" className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mb-2">
+                <TextShimmer active duration={2.4} as="p" className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 mb-2">
                     Status: building full-stack experiences
                 </TextShimmer>
             </BlurFade>
 
             {/* CTA Buttons */}
             <BlurFade delay={0.35} inView={false}>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 mt-6 sm:mt-8 w-full sm:w-auto">
-                    <Magnetic className="w-full sm:w-auto" strength={0.25}>
+                <div className="flex flex-row items-center gap-2.5 sm:gap-3 mt-6 sm:mt-8 w-full sm:w-auto">
+                    <Magnetic className="flex-1 sm:flex-initial" strength={0.25}>
                         <ButtonLink
                             variant="primary"
                             size="lg"
-                            className="w-full sm:w-auto justify-center h-11 px-6 sm:px-8 gap-2"
+                            className="w-full sm:w-auto justify-center h-11 px-4 sm:px-8 gap-2 text-sm"
                             href="/api/resume"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -169,11 +169,11 @@ export function HeroSection() {
                         </ButtonLink>
                     </Magnetic>
                     <MagneticButton
-                        magneticClassName="w-full sm:w-auto"
+                        magneticClassName="flex-1 sm:flex-initial"
                         strength={0.25}
                         variant="outline"
                         size="lg"
-                        className="w-full sm:w-auto justify-center h-11 px-6 sm:px-8 gap-2"
+                        className="w-full sm:w-auto justify-center h-11 px-4 sm:px-8 gap-2 text-sm"
                         onClick={() => setIsContactOpen(true)}
                     >
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -40,26 +40,18 @@ export function GitHubActivitySection({ username = 'CodeVoyager3' }: { username?
                 const dataLast = await responseLast.json()
                 const dataCurrent = await responseCurrent.json()
 
-                const cutoffDate = new Date()
-                cutoffDate.setFullYear(cutoffDate.getFullYear() - 1)
+                const cutoffDate = new Date(now)
+                cutoffDate.setMonth(cutoffDate.getMonth() - 6)
 
-                const allContributions: ContributionDay[] = []
+                const combined = [
+                    ...(dataLast.contributions ?? []),
+                    ...(dataCurrent.contributions ?? []),
+                ] as ContributionDay[]
 
-                if (dataLast.contributions) {
-                    dataLast.contributions.forEach((day: ContributionDay) => {
-                        if (new Date(day.date) >= cutoffDate) {
-                            allContributions.push(day)
-                        }
-                    })
-                }
-
-                if (dataCurrent.contributions) {
-                    dataCurrent.contributions.forEach((day: ContributionDay) => {
-                        if (new Date(day.date) <= now) {
-                            allContributions.push(day)
-                        }
-                    })
-                }
+                const allContributions = combined.filter((day) => {
+                    const d = new Date(`${day.date}T00:00:00Z`)
+                    return d >= cutoffDate && d <= now
+                })
 
                 const total = allContributions.reduce((sum, day) => sum + day.count, 0)
                 setDays(allContributions)
@@ -106,17 +98,15 @@ export function GitHubActivitySection({ username = 'CodeVoyager3' }: { username?
                     <SectionHeading eyebrow="05" title="GitHub Activity" />
                     <div className="h-4 w-40 bg-neutral-200 dark:bg-neutral-700 rounded animate-pulse mb-4" />
                     <div className="bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-[10px] p-4 sm:p-6 overflow-hidden">
-                        <div className="overflow-x-auto pb-2">
-                            <div className="min-w-[560px] sm:min-w-0">
-                                <div className="grid grid-cols-[repeat(53,1fr)] gap-[2px]">
-                                    {Array.from({ length: 53 }).map((_, weekIndex) => (
-                                        <div key={weekIndex} className="flex flex-col gap-[2px]">
-                                            {Array.from({ length: 7 }).map((_, dayIndex) => (
-                                                <div key={dayIndex} className="aspect-square w-full rounded-[2px] bg-neutral-200 dark:bg-neutral-700 animate-pulse" />
-                                            ))}
-                                        </div>
-                                    ))}
-                                </div>
+                        <div className="w-full">
+                            <div className="grid grid-cols-[repeat(27,1fr)] gap-[2px] sm:gap-[3px]">
+                                {Array.from({ length: 27 }).map((_, weekIndex) => (
+                                    <div key={weekIndex} className="flex flex-col gap-[2px] sm:gap-[3px]">
+                                        {Array.from({ length: 7 }).map((_, dayIndex) => (
+                                            <div key={dayIndex} className="aspect-square w-full rounded-[2px] bg-neutral-200 dark:bg-neutral-700 animate-pulse" />
+                                        ))}
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>
@@ -156,19 +146,19 @@ export function GitHubActivitySection({ username = 'CodeVoyager3' }: { username?
                     className="rounded-[10px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#0a0a0a] p-4 sm:p-6 transition-colors duration-300 hover:border-black/25 dark:hover:border-white/25 overflow-hidden"
                 >
                     <div
-                        className="snake-board overflow-x-auto pb-2"
+                        className="snake-board"
                         tabIndex={0}
                         role="group"
                         aria-label="GitHub contributions and snake game"
                         data-snake-board
                     >
-                        <div className="min-w-[560px] sm:min-w-0">
+                        <div className="w-full">
                             <svg
                                 viewBox={`-2 0 ${columns * 11 + 4} 110`}
                                 data-columns={columns}
                                 className="snake-grid"
                                 role="img"
-                                aria-label={`Actual GitHub contributions over the past year. ${totalContributions} total. The snake is a decorative animation you can also play.`}
+                                aria-label={`Actual GitHub contributions over the last 6 months. ${totalContributions} total. The snake is a decorative animation you can also play.`}
                             >
                                 <g>
                                     {monthLabels.map((month, index) => (
@@ -213,19 +203,19 @@ export function GitHubActivitySection({ username = 'CodeVoyager3' }: { username?
                                 <circle data-snake-food r="3" opacity="0" />
                             </svg>
                         </div>
+                    </div>
 
-                        {/* Legend */}
-                        <div className="flex items-center justify-end mt-3 gap-2 text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400">
-                            <span>Less</span>
-                            {[0, 1, 2, 3, 4].map((level) => (
-                                <div
-                                    key={level}
-                                    className="w-[10px] h-[10px] sm:w-[12px] sm:h-[12px] rounded-[2px]"
-                                    style={{ background: `var(--snake-${level})` }}
-                                />
-                            ))}
-                            <span>More</span>
-                        </div>
+                    {/* Legend */}
+                    <div className="flex items-center justify-end mt-3 gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400">
+                        <span>Less</span>
+                        {[0, 1, 2, 3, 4].map((level) => (
+                            <div
+                                key={level}
+                                className="w-[10px] h-[10px] sm:w-[12px] sm:h-[12px] rounded-[2px]"
+                                style={{ background: `var(--snake-${level})` }}
+                            />
+                        ))}
+                        <span>More</span>
                     </div>
 
                     {/* Controls */}
@@ -233,7 +223,7 @@ export function GitHubActivitySection({ username = 'CodeVoyager3' }: { username?
                         <span>
                             Total:{" "}
                             <NumberTicker value={totalContributions} className="font-semibold text-black dark:text-white" />{" "}
-                            contributions in the last year
+                            contributions in the last 6 months
                         </span>
                         <div className="flex gap-4">
                             <button
@@ -256,7 +246,7 @@ export function GitHubActivitySection({ username = 'CodeVoyager3' }: { username?
                     {/* In-game controls */}
                     <div className="flex items-center justify-between gap-4 flex-wrap mt-3 pt-2 border-t border-black/5 dark:border-white/5" data-snake-controls hidden>
                         <span data-snake-status role="status" className="text-xs text-neutral-500 dark:text-neutral-400">
-                            Use arrow keys or the controls.
+                            0 collected
                         </span>
                         <div className="flex gap-2 mx-auto sm:mx-0">
                             {[['up', '↑'], ['left', '←'], ['down', '↓'], ['right', '→']].map(([dir, label]) => (

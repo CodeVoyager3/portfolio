@@ -11,7 +11,7 @@ interface PageLayoutProps {
 export default function PageLayout({ children }: PageLayoutProps) {
     return (
         <div className="min-h-screen transition-colors duration-300 relative flex flex-col" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
-            <div className="relative mx-auto max-w-4xl grow flex flex-col w-full">
+            <div className="relative mx-auto max-w-5xl grow flex flex-col w-full">
                 {/* Diagonal Patterns - side slanted lines */}
                 <DiagonalPattern side="left" />
                 <DiagonalPattern side="right" />
