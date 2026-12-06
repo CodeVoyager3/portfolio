@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Hanken_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Footer } from "@/components/footer";
@@ -19,6 +19,12 @@ const instrumentSerif = Instrument_Serif({
   style: ['normal', 'italic'],
   subsets: ['latin'],
   variable: '--font-instrument-serif',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
 });
 
 import { CursorWrapper } from "@/components/cursor-wrapper";
@@ -59,7 +65,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${hkGrotesk.className} ${instrumentSerif.variable} antialiased`}
+        className={`${hkGrotesk.className} ${instrumentSerif.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning
       >
         <Providers>
