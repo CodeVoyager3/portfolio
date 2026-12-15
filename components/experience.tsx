@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowUpRight, Boxes, Factory, QrCode, ShoppingCart, ChevronRight } from "lucide-react"
+import { ArrowUpRight, Boxes, Monitor, ShieldCheck, ShoppingCart, ChevronRight } from "lucide-react"
 import { BlurFade } from "@/components/motion/animated-group"
 import { AnimatedBadge } from "@/components/motion/animated-badge"
 import { Magnetic } from "@/components/motion/magnetic"
@@ -13,35 +13,35 @@ import { PipThinkingSticker } from "@/components/sticker-decor"
 import { useHoverCapable } from "@/lib/hooks/use-hover-capable"
 
 const stats = [
-    { value: 300000, suffix: "+", format: (v: number) => v.toLocaleString("en-US"), label: "SKU variants resolved" },
-    { value: 5, label: "Factory stages digitised" },
-    { value: 45, prefix: "~", suffix: "%", label: "Faster queries" },
+    { value: 24, label: "Pages & API routes" },
+    { value: 32, label: "ERP commerce modules" },
+    { value: 100, suffix: "+", label: "Vehicle fitments" },
 ]
 
 const highlights = [
     {
-        icon: Boxes,
-        title: "Dynamic BOM Engine",
-        body: "3-tier recipe system that computes material usage on the fly, replacing static SKU records.",
-    },
-    {
-        icon: Factory,
-        title: "Shop-Floor MES",
-        body: "PIN-based kiosks, FIFO stock ledger and an offline-first PWA across the full production flow.",
-    },
-    {
-        icon: QrCode,
-        title: "Digital QC Passport",
-        body: "Photo-gated inspections that issue a QR-verified product passport for every finished piece.",
-    },
-    {
         icon: ShoppingCart,
-        title: "Headless Commerce",
-        body: "D2C and B2B storefront with GST-compliant pricing, fitment matching and hardened auth.",
+        title: "Dual-Channel B2C & B2B Platform",
+        body: "24 storefront pages, 24 API routes, and 47 modular React components synced with a 32-module ERP console.",
+    },
+    {
+        icon: Boxes,
+        title: "3 Bulk Listing Pipelines",
+        body: "Factory Item Master sync, Custom Bulk Wizard with auto-save recovery, and live CSV import with 3-tier packaging & B2B MOQ pricing.",
+    },
+    {
+        icon: Monitor,
+        title: "Storefront Studio CMS",
+        body: "Real-time postMessage iframe preview across desktop, tablet, and mobile for zero-code editing of heroes, coupons, FAQs, and shipping rules.",
+    },
+    {
+        icon: ShieldCheck,
+        title: "Checkout, Auth & SEO",
+        body: "Razorpay + COD with server-side GST parity, 100+ vehicle fitment filters, Google OAuth / Supabase JWT, RBAC, JSON-LD, and sitemaps.",
     },
 ]
 
-const pipeline = ["CAD", "Cutting", "Stitching", "QC", "Packing"]
+const pipeline = ["Factory Sync", "Bulk Wizard", "Studio CMS", "Fitment Filter", "Razorpay + COD"]
 
 const icon = (slug: string) => `https://cdn.simpleicons.org/${slug}`
 
@@ -143,14 +143,14 @@ export function ExperienceSection() {
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                                     <Magnetic strength={0.25}>
-                                        <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-white flex items-center justify-center overflow-hidden border border-black/10 dark:border-white/15 shadow-sm">
+                                        <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-black flex items-center justify-center overflow-hidden border border-black/10 dark:border-white/15 shadow-sm">
                                             {logoFailed ? (
-                                                <span className="text-base font-bold tracking-wide text-orange-600 dark:text-orange-400">V</span>
+                                                <span className="text-base font-bold tracking-wide text-orange-600 dark:text-orange-400">P</span>
                                             ) : (
                                                 <img
-                                                    src="/logos/vedahub.png"
-                                                    alt="Vedahub logo"
-                                                    className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+                                                    src="/logos/plotarmour.jpg"
+                                                    alt="PlotArmour logo"
+                                                    className="w-full h-full object-cover"
                                                     onError={() => setLogoFailed(true)}
                                                 />
                                             )}
@@ -159,10 +159,10 @@ export function ExperienceSection() {
 
                                     <div className="min-w-0">
                                         <h3 className="text-[15px] sm:text-lg font-semibold text-black/90 dark:text-white leading-snug">
-                                            Full-Stack Software Engineer & Systems Architect
+                                            Full-Stack Software Engineer
                                         </h3>
                                         <p className="text-xs sm:text-[13px] text-neutral-500 dark:text-neutral-400 mt-0.5 truncate">
-                                            Automotive Manufacturing & E-Commerce
+                                            CarXen B2C &amp; B2B E-Commerce + ERP Commerce Module
                                         </p>
                                     </div>
                                 </div>
@@ -173,7 +173,7 @@ export function ExperienceSection() {
                                     showIcon={false}
                                     className="hidden sm:inline-flex self-start shrink-0 tabular-nums bg-black/5 dark:bg-white/5 border-black/5 dark:border-white/10 text-neutral-600 dark:text-neutral-300 font-medium"
                                 >
-                                    2026 – Present
+                                    Feb 2026 – Present
                                 </AnimatedBadge>
                             </div>
 
@@ -181,9 +181,9 @@ export function ExperienceSection() {
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                                 <div className="flex items-center gap-2">
                                     <Magnetic strength={0.25}>
-                                        <a href="https://vedahub.co.in/" target="_blank" rel="noopener noreferrer">
+                                        <a href="https://www.plotarmour.in/" target="_blank" rel="noopener noreferrer">
                                             <GradientPill>
-                                                Vedahub
+                                                PlotArmour
                                                 <ArrowUpRight className="w-3 h-3" />
                                             </GradientPill>
                                         </a>
@@ -199,17 +199,16 @@ export function ExperienceSection() {
                                     showIcon={false}
                                     className="sm:hidden shrink-0 tabular-nums bg-black/5 dark:bg-white/5 border-black/5 dark:border-white/10 text-neutral-600 dark:text-neutral-300 font-medium"
                                 >
-                                    2026 – Present
+                                    Feb 2026 – Present
                                 </AnimatedBadge>
                             </div>
                         </div>
 
                         {/* Summary */}
                         <p className="text-[14px] sm:text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-300">
-                            Designed and built{" "}
-                            <strong className="text-black/80 dark:text-white font-medium">VEDA</strong>, a Factory OS & ERP for custom automotive
-                            interiors, and <strong className="text-black/80 dark:text-white font-medium">CarXen</strong>, its headless D2C & B2B
-                            commerce platform.
+                            Architected and delivered the{" "}
+                            <strong className="text-black/80 dark:text-white font-medium">CarXen</strong> dual-channel B2C Retail &amp; B2B Wholesale
+                            e-commerce platform alongside a <strong className="text-black/80 dark:text-white font-medium">32-module ERP Commerce console</strong>.
                         </p>
 
                         {/* Stats */}
@@ -218,9 +217,7 @@ export function ExperienceSection() {
                                 <div key={s.label} className="min-w-0 flex flex-col items-center justify-start px-2 sm:px-3 py-3 text-center">
                                     <NumberTicker
                                         value={s.value}
-                                        prefix={s.prefix}
                                         suffix={s.suffix}
-                                        format={s.format}
                                         duration={0.8}
                                         className="text-base sm:text-xl font-bold font-mono tracking-tight text-orange-600 dark:text-orange-400"
                                     />
