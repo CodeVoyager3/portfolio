@@ -2,28 +2,32 @@
 
 import { useEffect, useState } from "react"
 
-// Abacus (abacus.jasoncameron.dev) keeps the count. Each browser is counted
-// once, and only on the live domain; localhost uses a preview key.
-const isLocalhost = typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname)
+// Set by the counter this replaced. Those browsers are already in the total.
+const OLD_FLAG = "counted-visit"
 
+/** Counting rules live in app/api/visitors/route.ts. */
 export function VisitorCount() {
     const [count, setCount] = useState<number | null>(null)
 
     useEffect(() => {
-        const key = isLocalhost ? "visitors-preview" : "visitors"
-        let seen = false
-        try { seen = localStorage.getItem("counted-visit") === "1" } catch {}
-        const action = seen ? "get" : "hit"
         let live = true
-        fetch(`https://abacus.jasoncameron.dev/${action}/amritesh-portfolio/${key}`)
-            .then((r) => (r.ok ? r.json() : null))
-            .then((d) => {
-                if (!live || typeof d?.value !== "number") return
-                setCount(d.value)
-                if (!seen) { try { localStorage.setItem("counted-visit", "1") } catch {} }
+        let alreadyCounted = false
+        try {
+            alreadyCounted = localStorage.getItem(OLD_FLAG) === "1"
+        } catch {}
+        fetch("/api/visitors", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ alreadyCounted }),
+        })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (live && typeof data?.count === "number") setCount(data.count)
             })
             .catch(() => {})
-        return () => { live = false }
+        return () => {
+            live = false
+        }
     }, [])
 
     if (count === null) return null
