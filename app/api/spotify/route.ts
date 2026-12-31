@@ -7,6 +7,7 @@ import {
   isLastFmConfigured,
   missingLastFmSettings,
 } from '@/lib/spotify';
+import { getListenBrainzTrack, isListenBrainzConfigured } from '@/lib/listenbrainz';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -27,12 +28,30 @@ export interface SpotifyTrackResponse {
 }
 
 export async function GET() {
-  let problem = isLastFmConfigured
+  let problem = isLastFmConfigured || isListenBrainzConfigured
     ? undefined
-    : `Not set on this deployment: ${missingLastFmSettings.join(', ')}`;
+    : `Not set on this deployment: LISTENBRAINZ_USERNAME, or ${missingLastFmSettings.join(' and ')}`;
 
-  // 1. If Last.fm is configured, try it first (no Spotify Premium required)
-  if (isLastFmConfigured) {
+  // 1. ListenBrainz: free, and the only source that needs no paid plan.
+  if (isListenBrainzConfigured) {
+    try {
+      const track = await getListenBrainzTrack();
+      if (track) {
+        return NextResponse.json<SpotifyTrackResponse>(
+          { ...track, configured: true },
+          // Shared between visitors for a few seconds, to stay within the free rate limit.
+          { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=8, stale-while-revalidate=15' } }
+        );
+      }
+      problem = 'ListenBrainz has no listens for this username yet';
+    } catch (err) {
+      console.error('ListenBrainz failed:', err);
+      problem = err instanceof Error ? err.message : 'ListenBrainz request failed';
+    }
+  }
+
+  // 2. Last.fm. Since December 2026 it answers only keys owned by Pro subscribers.
+  if (isLastFmConfigured && !isListenBrainzConfigured) {
     try {
       const lastFmData = await getLastFmNowPlaying();
       if (lastFmData) {
@@ -61,7 +80,7 @@ export async function GET() {
     }
   }
 
-  // 2. If Spotify is configured, try Spotify API
+  // 3. Spotify's own API, which needs Premium
   if (isSpotifyConfigured) {
     try {
       const response = await getNowPlaying();
@@ -152,7 +171,7 @@ export async function GET() {
   return NextResponse.json<SpotifyTrackResponse>(
     {
       isPlaying: false,
-      configured: isLastFmConfigured || isSpotifyConfigured,
+      configured: isListenBrainzConfigured || isLastFmConfigured || isSpotifyConfigured,
       problem,
     },
     {
