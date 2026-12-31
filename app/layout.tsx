@@ -1,33 +1,26 @@
-
 import type { Metadata } from "next";
-import { Geist_Mono, Hanken_Grotesk, Instrument_Serif } from "next/font/google";
+import { Anek_Latin, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
-import { Footer } from "@/components/footer";
-import { ScrollToTop } from "@/components/ui/ScrollAnimations";
+import { CursorWrapper } from "@/components/cursor-wrapper";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { introScript } from "@/lib/intro";
 
-const hkGrotesk = Hanken_Grotesk({
-  weight: ['400'],
-  style: 'normal',
+// One family for everything. The width axis carries the wordmark.
+const anek = Anek_Latin({
   subsets: ['latin'],
-  variable: '--font-hk-grotesk',
+  axes: ['wdth'],
+  variable: '--font-anek',
   display: 'swap',
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: ['400'],
-  style: ['normal', 'italic'],
-  subsets: ['latin'],
-  variable: '--font-instrument-serif',
-});
-
+// Only the contribution graph, which is drawn with characters.
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
   display: 'swap',
+  preload: false,
 });
-
-import { CursorWrapper } from "@/components/cursor-wrapper";
 
 export const metadata: Metadata = {
   title: "Amritesh | Full Stack Developer",
@@ -63,16 +56,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${hkGrotesk.className} ${instrumentSerif.variable} ${geistMono.variable} antialiased`}
-        suppressHydrationWarning
-      >
+    <html lang="en" className={`${anek.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body className="antialiased" suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <Providers>
-          <div className="relative z-10 overflow-x-hidden w-full">
-            {children}
-          </div>
-          <ScrollToTop />
+          <SmoothScroll />
+          {children}
           <CursorWrapper />
         </Providers>
       </body>

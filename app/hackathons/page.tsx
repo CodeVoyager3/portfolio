@@ -1,36 +1,34 @@
+import type { Metadata } from "next"
+import { LinkedInPostEmbed } from "@/components/linkedin-post-embed"
 import PageLayout from "@/components/PageLayout"
-import { BlurFade } from "@/components/motion/animated-group"
-import { HackathonCard } from "@/components/hackathons"
+import { Section } from "@/components/section"
 import { hackathonWins } from "@/lib/hackathons"
 import { fetchLinkedInEmbedsForUrls } from "@/lib/linkedin-embed"
 
 export const revalidate = 3600
 
+export const metadata: Metadata = {
+    title: "Hackathons | Amritesh Kumar Rai",
+    description: "Hackathon results from Amritesh Kumar Rai, with the original LinkedIn posts and photos.",
+}
+
 export default async function HackathonsPage() {
-    const embeds = await fetchLinkedInEmbedsForUrls(
-        hackathonWins.map((win) => win.url)
-    )
+    const embeds = await fetchLinkedInEmbedsForUrls(hackathonWins.map((win) => win.url))
 
     return (
         <PageLayout>
-            {/* Page Header */}
-            <BlurFade delay={0}>
-                <div className="text-center pt-8 pb-6">
-                    <h1 className="font-(family-name:--font-instrument-serif) italic text-3xl sm:text-4xl tracking-[0.01em] font-medium text-black dark:text-white mb-2">Hackathon Wins</h1>
-                    <p className="text-neutral-500 dark:text-neutral-400 text-sm sm:text-base">
-                        Every hackathon I&apos;ve competed in — embedded directly from LinkedIn with photos &amp; full post text.
-                    </p>
+            <Section
+                as="h1"
+                id="all-hackathons"
+                title="Hackathons"
+                action={<p className="text-muted-foreground">The original posts, from LinkedIn</p>}
+            >
+                <div className="grid items-start gap-5 px-5 pt-5 pb-10 md:grid-cols-2 md:px-7 md:pt-8">
+                    {hackathonWins.map((win) => (
+                        <LinkedInPostEmbed key={win.id} win={win} initialEmbed={embeds[win.url]} />
+                    ))}
                 </div>
-            </BlurFade>
-
-            {/* All Wins */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start w-full">
-                {hackathonWins.map((win, index) => (
-                    <BlurFade key={win.id} delay={0.05 * index}>
-                        <HackathonCard win={win} initialEmbed={embeds[win.url]} />
-                    </BlurFade>
-                ))}
-            </div>
+            </Section>
         </PageLayout>
     )
 }

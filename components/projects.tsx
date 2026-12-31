@@ -1,52 +1,41 @@
-import { BlurFade } from "@/components/motion/animated-group"
+import Link from "next/link"
+import { HoverList } from "@/components/hover-list"
+import { NoProjects } from "@/components/projects-empty"
+import { ProjectRow } from "@/components/project-row"
+import { Section } from "@/components/section"
 import { DataService } from "@/lib/data-service"
-import { SectionHeading } from "@/components/ui/section-heading"
-import { GitHubProjectCard } from "@/components/project-card"
-import { FlameSticker } from "@/components/sticker-decor"
-import { ViewAllProjects } from "@/components/view-all-projects"
 
 export async function ProjectsSection() {
-    const projects = await DataService.getFeaturedProjects();
+    const projects = await DataService.getFeaturedProjects()
 
     return (
-        <section className="w-full mb-16">
-            {/* Section Header */}
-            <BlurFade delay={0}>
-                <div className="relative">
-                    <FlameSticker
-                        size={48}
-                        peel
-                        className="absolute -top-5 right-0 sm:-top-6 sm:-right-6 rotate-12 z-20 sm:scale-125 origin-bottom-left"
-                        aria-label="Flame sticker"
-                    />
-                    <SectionHeading
-                        eyebrow="02"
-                        title="Featured Projects"
-                    />
-                </div>
-            </BlurFade>
-
-            {/* Projects Grid */}
+        <Section
+            id="projects"
+            title="Projects"
+            action={
+                <Link href="/projects" className="link">
+                    See all projects
+                </Link>
+            }
+        >
             {projects.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 group">
-                    {projects.map((project, index) => (
-                        <BlurFade key={project.repoId} delay={0.1 + index * 0.1}>
-                            <GitHubProjectCard project={project} />
-                        </BlurFade>
+                <HoverList className="max-md:pt-1">
+                    {projects.map((project, i) => (
+                        <ProjectRow key={project.repoId} project={project} first={i === 0} />
                     ))}
-                </div>
+                </HoverList>
             ) : (
-                <div className="text-center py-10 text-neutral-500 dark:text-neutral-400">
-                    <p>No published projects yet. Sync your GitHub repos from the admin dashboard.</p>
-                </div>
+                <NoProjects />
             )}
+        </Section>
+    )
+}
 
-            {/* View All */}
-            <BlurFade delay={0.1}>
-                <div className="mt-8 flex justify-center">
-                    <ViewAllProjects />
-                </div>
-            </BlurFade>
-        </section>
+/** Holds roughly four rows of space while the list streams in. */
+export function ProjectsPending() {
+    return (
+        <Section id="projects" title="Projects">
+            <p className="min-h-[36rem] px-5 py-8 text-muted-foreground md:px-7">Loading projects</p>
+        </Section>
     )
 }

@@ -1,16 +1,15 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { BlurFade } from "@/components/motion/animated-group"
-import { SectionHeading } from "@/components/ui/section-heading"
-import { PipRocketSticker } from "@/components/sticker-decor"
 import { GraphActivity, type ActivityDay } from "@/components/graph-activity"
+import { Section } from "@/components/section"
+import { site, socials } from "@/lib/site"
 
 interface ContributionDay extends ActivityDay {
   level?: number
 }
 
-export function GitHubActivitySection({ username = "CodeVoyager3" }: { username?: string }) {
+export function GitHubActivitySection({ username = site.githubUser }: { username?: string }) {
   const [days, setDays] = useState<ContributionDay[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -61,48 +60,6 @@ export function GitHubActivitySection({ username = "CodeVoyager3" }: { username?
     fetchContributions()
   }, [username])
 
-  if (loading) {
-    return (
-      <section className="w-full mb-16">
-        <BlurFade delay={0}>
-          <SectionHeading eyebrow="05" title="GitHub Activity" />
-          <div className="bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-xl p-4 sm:p-6 overflow-hidden">
-            <div className="h-4 w-36 bg-neutral-200 dark:bg-neutral-800 rounded animate-pulse mb-4" />
-            <div className="overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-              <div className="min-w-[680px] md:min-w-0 w-full">
-                <div className="grid grid-cols-[repeat(53,1fr)] gap-[2px]">
-                  {Array.from({ length: 53 }).map((_, weekIndex) => (
-                    <div key={weekIndex} className="flex flex-col gap-[2px]">
-                      {Array.from({ length: 7 }).map((_, dayIndex) => (
-                        <div
-                          key={dayIndex}
-                          className="aspect-square w-full rounded-[2px] bg-neutral-200 dark:bg-neutral-800 animate-pulse"
-                        />
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </BlurFade>
-      </section>
-    )
-  }
-
-  if (error) {
-    return (
-      <section className="w-full mb-16">
-        <BlurFade delay={0}>
-          <SectionHeading eyebrow="05" title="GitHub Activity" />
-          <div className="bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-xl p-6">
-            <p className="text-neutral-500 dark:text-neutral-400 text-center">{error}</p>
-          </div>
-        </BlurFade>
-      </section>
-    )
-  }
-
   const nonZeroCounts = days
     .map((d) => d.count)
     .filter((c) => c > 0)
@@ -114,20 +71,32 @@ export function GitHubActivitySection({ username = "CodeVoyager3" }: { username?
   const scaleMax = Math.max(6, Math.min(p90, 16))
 
   return (
-    <section className="w-full mb-16">
-      <BlurFade delay={0}>
-        <div className="relative">
-          <PipRocketSticker
-            size={48}
-            peel
-            className="absolute -top-5 right-0 sm:-top-6 sm:-right-6 rotate-12 z-20 sm:scale-125 origin-bottom-left"
-            aria-label="Rocket sticker"
-          />
-          <SectionHeading eyebrow="05" title="GitHub Activity" />
-        </div>
-
-        <GraphActivity title="COMMITS" days={days} max={scaleMax} palette="multi" />
-      </BlurFade>
-    </section>
+    <Section
+      id="github"
+      title="GitHub"
+      action={
+        <a href={socials[0].href} target="_blank" rel="noopener noreferrer" className="link">
+          @{username}
+        </a>
+      }
+    >
+      {/* Fixed height, so the page below does not jump when the year loads. */}
+      <div className="flex min-h-[13.5rem] flex-col justify-center px-5 py-5 md:px-7" aria-busy={loading}>
+        {error ? (
+          <p className="text-muted-foreground">The contribution graph isn&apos;t loading right now.</p>
+        ) : (
+          !loading && (
+            <GraphActivity
+              days={days}
+              max={scaleMax}
+              palette="multi"
+              frame="none"
+              caption={`${days.reduce((sum, d) => sum + d.count, 0).toLocaleString("en-US")} contributions in the last year`}
+              className="text-[0.8125rem]"
+            />
+          )
+        )}
+      </div>
+    </Section>
   )
 }

@@ -1,83 +1,77 @@
 "use client"
 
-import { usePathname } from "next/navigation"
-import { FaGithub, FaLinkedin } from "react-icons/fa6"
-import { Coffee } from "lucide-react"
+import { useRef } from "react"
+import { ActionButton } from "@/components/action"
+import { useContact } from "@/components/contact"
+import { Letters, lettersOf } from "@/components/letters"
+import { SocialLinks } from "@/components/social-links"
 import { VisitorCount } from "@/components/visitor-count"
-
-// Swap this once you have your payment link (buymeacoffee / Razorpay / UPI)
-const BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/amritesh-dev"
+import { gsap, motionOk, useGSAP } from "@/lib/gsap"
+import { site } from "@/lib/site"
 
 export function Footer() {
-    const pathname = usePathname()
-
-    if (pathname?.startsWith("/admin")) {
-        return null
-    }
+    const openContact = useContact()
 
     return (
-        <footer className="w-full px-5 sm:px-6 pb-12 sm:pb-16 mt-auto">
-            <div className="border-t border-black/10 dark:border-white/10 pt-6 sm:pt-8">
-                <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
-                    {/* Credits */}
-                    <div className="text-sm dark:text-white/50 text-black/50 text-center sm:text-left">
-                        <p>Design & Developed by <span className="font-medium text-black/70 dark:text-white/70">Amritesh</span></p>
-                        <p>© {new Date().getFullYear()}. All rights reserved.</p>
-                        <VisitorCount />
-                    </div>
+        <footer className="border-t border-line">
+            <div className="flex flex-col items-start justify-between gap-6 px-5 py-12 sm:flex-row sm:items-center md:px-6 md:py-16">
+                <p className="max-w-[16em] text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.02em] text-balance">
+                    Got something to build, break or fix?
+                </p>
+                <ActionButton look="solid" onClick={openContact} className="shrink-0">
+                    Get in touch
+                </ActionButton>
+            </div>
 
-                    {/* Social Links */}
-                    <div className="flex flex-col items-center sm:items-end gap-2">
-                        <p className="text-xs text-neutral-400 dark:text-neutral-500">
-                            Still here?{" "}
-                            <a
-                                href="https://www.linkedin.com/in/amritesh-kumar-rai"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-medium text-black/70 dark:text-white/70 hover:text-orange-600 dark:hover:text-orange-400 transition-colors"
-                            >
-                                Reach out to me
-                            </a>
-                        </p>
-                        <div className="flex justify-center sm:justify-end gap-2.5 sm:gap-3 flex-wrap">
-                            <a
-                                className="flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors duration-200 rounded-full"
-                                href="https://github.com/CodeVoyager3"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <FaGithub className="text-[18px] text-black/75 dark:text-white/80 shrink-0" />
-                                <span className="text-xs sm:text-sm font-medium text-black/75 dark:text-white/80">GitHub</span>
-                            </a>
-                            <a
-                                className="flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors duration-200 rounded-full"
-                                href="https://www.linkedin.com/in/amritesh-kumar-rai"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <FaLinkedin className="text-[18px] text-black/75 dark:text-white/80 shrink-0" />
-                                <span className="text-xs sm:text-sm font-medium text-black/75 dark:text-white/80">LinkedIn</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <FixedName />
 
-                {/* Buy me a coffee */}
-                <div className="mt-6 flex flex-col items-center gap-1.5">
-                    <p className="text-xs text-neutral-400 dark:text-neutral-500">
-                        Like what you see? Caffeine powers the commits.
-                    </p>
-                    <a
-                        href={BUY_ME_A_COFFEE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 rounded-full border border-[#FFDD00]/40 bg-[#FFDD00]/10 px-4 py-1.5 text-sm font-medium text-[#c9a200] dark:text-[#FFDD00] hover:bg-[#FFDD00]/20 transition-colors duration-200"
-                    >
-                        <Coffee className="h-4 w-4" aria-hidden="true" />
-                        Buy me a coffee
-                    </a>
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-line px-5 py-4 text-[0.9375rem] text-muted-foreground md:px-6">
+                <p>© {new Date().getFullYear()} {site.name}</p>
+                <VisitorCount />
+                <a href={site.coffee} target="_blank" rel="noopener noreferrer" className="link">
+                    Buy me a coffee
+                </a>
+                <SocialLinks />
             </div>
         </footer>
+    )
+}
+
+/** Arrives in pieces and is repaired by the last stretch of scrolling. */
+function FixedName() {
+    const root = useRef<HTMLDivElement>(null)
+
+    useGSAP(
+        () => {
+            if (!motionOk()) return
+            const x = [-6, 9, -12, 7, 14, -9, 5, 10]
+            const y = [34, 58, 22, 66, 40, 72, 28, 52]
+            const turn = [-14, 11, -8, 24, -19, 9, 16, -12]
+            gsap.fromTo(
+                lettersOf(root.current),
+                {
+                    xPercent: (i) => x[i % 8],
+                    yPercent: (i) => y[i % 8],
+                    rotation: (i) => turn[i % 8],
+                },
+                {
+                    xPercent: 0,
+                    yPercent: 0,
+                    rotation: 0,
+                    ease: "power2.inOut",
+                    stagger: 0.06,
+                    scrollTrigger: { trigger: root.current, start: "top 96%", end: "bottom bottom", scrub: 0.5 },
+                }
+            )
+        },
+        { scope: root }
+    )
+
+    return (
+        <div ref={root} aria-hidden="true" className="@container overflow-hidden border-t border-line">
+            <div className="wordmark block pt-[3cqw] pl-[2.1cqw] text-[22.2cqw] leading-[0.79]">
+                <Letters text={site.shortName} />
+            </div>
+        </div>
     )
 }
