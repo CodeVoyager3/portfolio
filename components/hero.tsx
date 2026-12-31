@@ -3,10 +3,9 @@
 import { useRef, useSyncExternalStore } from "react"
 import { FileText, Mail } from "lucide-react"
 import { useContact } from "@/components/contact"
+import { NowPlaying } from "@/components/now-playing"
 import { SceneBanner } from "@/components/scene-banner"
-import { SpotifyEqualizer } from "@/components/spotify-equalizer"
 import { Button, LinkButton } from "@/components/ui-bits"
-import { useSpotify } from "@/hooks/use-spotify"
 import { gsap, motionOk, useGSAP } from "@/lib/gsap"
 import { onReveal } from "@/lib/intro"
 import { site } from "@/lib/site"
@@ -44,6 +43,7 @@ export function HeroSection() {
                 </div>
                 <Status />
             </div>
+            <NowPlaying />
         </section>
     )
 }
@@ -107,7 +107,6 @@ const onTick = (tick: () => void) => {
 
 function Status() {
     const time = useSyncExternalStore(onTick, () => clock.format(new Date()), () => "")
-    const { data, isPlaying } = useSpotify()
 
     return (
         <ul className="min-w-0 space-y-1.5 font-mono text-xs leading-4 text-muted-foreground sm:max-w-[17rem] sm:pt-1 sm:text-right">
@@ -116,22 +115,6 @@ function Status() {
                 Open to roles and internships
             </li>
             <li>New Delhi{time && `, ${time}`}</li>
-            {data?.title && (
-                <li>
-                    <a
-                        href={data.songUrl || "https://open.spotify.com"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex max-w-full items-center gap-1.5 transition-colors hover:text-foreground"
-                    >
-                        {isPlaying && <SpotifyEqualizer isPlaying size="sm" barColor="bg-current" />}
-                        <span className="truncate">
-                            {isPlaying ? "" : "Last played "}
-                            {data.title}
-                        </span>
-                    </a>
-                </li>
-            )}
         </ul>
     )
 }
