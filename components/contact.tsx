@@ -3,8 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Loader2, X } from "lucide-react"
-import { ActionButton } from "@/components/action"
 import { lockScroll } from "@/components/smooth-scroll"
+import { Button } from "@/components/ui-bits"
 
 const ContactContext = createContext<() => void>(() => {})
 
@@ -25,7 +25,7 @@ export function ContactProvider({ children }: { children: ReactNode }) {
 }
 
 const field =
-    "w-full rounded-md border border-input bg-background px-3 py-2.5 text-base transition-colors placeholder:text-muted-foreground/70 hover:border-foreground/40"
+    "w-full rounded-md border border-input bg-background px-3 py-2 text-base sm:text-sm transition-colors placeholder:text-muted-foreground/70 hover:border-foreground/40"
 
 function ContactDialog({ onClose }: { onClose: () => void }) {
     const panel = useRef<HTMLDivElement>(null)
@@ -91,33 +91,33 @@ function ContactDialog({ onClose }: { onClose: () => void }) {
                 aria-modal="true"
                 aria-labelledby="contact-title"
                 data-lenis-prevent
-                className="relative max-h-[92dvh] w-full max-w-lg overflow-y-auto border border-line bg-card sm:rounded-lg"
+                className="relative max-h-[92dvh] w-full max-w-md overflow-y-auto border border-line bg-card sm:rounded-lg"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 12 }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
-                <div className="flex items-center justify-between border-b border-line py-3 pr-3 pl-6">
-                    <h2 id="contact-title" className="text-xl font-semibold">
+                <div className="flex items-center justify-between border-b border-line py-2 pr-2 pl-5">
+                    <h2 id="contact-title" className="text-base font-semibold tracking-tight">
                         Get in touch
                     </h2>
                     <button
                         type="button"
                         onClick={onClose}
                         aria-label="Close"
-                        className="flex size-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                        className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                     >
-                        <X className="size-5" aria-hidden="true" />
+                        <X className="size-4" aria-hidden="true" />
                     </button>
                 </div>
 
                 {status === "sent" ? (
-                    <div className="px-6 py-14" role="status">
-                        <p className="text-2xl font-semibold">Message sent.</p>
-                        <p className="mt-2 text-muted-foreground">Thanks for writing. I&apos;ll reply by email.</p>
+                    <div className="px-5 py-12" role="status">
+                        <p className="text-base font-semibold">Message sent.</p>
+                        <p className="mt-1 text-sm text-muted-foreground">Thanks for writing. I&apos;ll reply by email.</p>
                     </div>
                 ) : (
-                    <form onSubmit={send} className="space-y-5 p-6">
+                    <form onSubmit={send} className="space-y-4 p-5 text-sm">
                         <label className="block">
                             <span className="mb-1.5 block font-medium">Name</span>
                             <input name="name" required autoComplete="name" className={field} />
@@ -141,10 +141,10 @@ function ContactDialog({ onClose }: { onClose: () => void }) {
                                 That didn&apos;t send. Check your connection and try again.
                             </p>
                         )}
-                        <ActionButton look="solid" type="submit" disabled={status === "sending"} className="w-full disabled:opacity-60">
+                        <Button look="solid" type="submit" disabled={status === "sending"} className="h-9 w-full text-sm">
                             {status === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
                             {status === "sending" ? "Sending" : "Send message"}
-                        </ActionButton>
+                        </Button>
                     </form>
                 )}
             </motion.div>

@@ -5,44 +5,44 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Two palettes, one landscape. Light is the field at noon, dark is the same
- * field under the moon (public/scene). The only accent is the sunflower.
+ * Neutral ground, one blue taken from the sky in the banner paintings
+ * (public/scene). The banner is the only other colour on the page.
  */
 :root {
-  --background: #fcfcfd;
-  --foreground: #10151f;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
   --card: #ffffff;
-  --card-foreground: #10151f;
+  --card-foreground: #0a0a0a;
   --popover: #ffffff;
-  --popover-foreground: #10151f;
-  --primary: #f4b41f;
-  --primary-foreground: #10151f;
-  --secondary: #f1f3f6;
-  --secondary-foreground: #10151f;
-  --muted: #f4f5f7;
-  --muted-foreground: #586172;
-  --accent: #f1f3f6;
-  --accent-foreground: #10151f;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #fafafa;
+  --muted-foreground: #666666;
+  --accent: #f5f5f5;
+  --accent-foreground: #0a0a0a;
   --destructive: #c62828;
   --destructive-foreground: #ffffff;
-  --border: #e2e5ea;
-  --input: #cfd4dc;
-  --ring: #b27a00;
-  --line: #e2e5ea;
-  --chart-1: #f4b41f;
-  --chart-2: #d99a0b;
-  --chart-3: #b27a00;
-  --chart-4: #2f6fb3;
-  --chart-5: #1d3f6e;
+  --border: #e6e6e6;
+  --input: #dcdcdc;
+  --ring: #2563c9;
+  --line: #e8e8e8;
+  --chart-1: #2f6fd0;
+  --chart-2: #7fb0ee;
+  --chart-3: #1d4f9e;
+  --chart-4: #8a8a8a;
+  --chart-5: #0a0a0a;
   --sidebar: #ffffff;
-  --sidebar-foreground: #10151f;
-  --sidebar-primary: #f4b41f;
-  --sidebar-primary-foreground: #10151f;
-  --sidebar-accent: #f1f3f6;
-  --sidebar-accent-foreground: #10151f;
-  --sidebar-border: #e2e5ea;
-  --sidebar-ring: #b27a00;
-  --font-sans: var(--font-anek), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #0a0a0a;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e6e6e6;
+  --sidebar-ring: #2563c9;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 
   --radius: 0.5rem;
@@ -131,39 +131,39 @@
   --border-subtle: #141414;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
-  --background: #0a0e16;
-  --foreground: #e9edf4;
-  --card: #0d121c;
-  --card-foreground: #e9edf4;
-  --popover: #0d121c;
-  --popover-foreground: #e9edf4;
-  --primary: #f6bd35;
-  --primary-foreground: #10151f;
-  --secondary: #141b28;
-  --secondary-foreground: #e9edf4;
-  --muted: #111724;
-  --muted-foreground: #939db0;
-  --accent: #141b28;
-  --accent-foreground: #e9edf4;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #0e0e0e;
+  --card-foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #161616;
+  --secondary-foreground: #fafafa;
+  --muted: #111111;
+  --muted-foreground: #a1a1a1;
+  --accent: #161616;
+  --accent-foreground: #fafafa;
   --destructive: #f87171;
   --destructive-foreground: #ffffff;
-  --border: #1c2432;
-  --line: #1c2432;
-  --input: #2a3446;
-  --ring: #f6bd35;
-  --chart-1: #f6bd35;
-  --chart-2: #d99a0b;
-  --chart-3: #b27a00;
-  --chart-4: #6ea8e0;
-  --chart-5: #a9c9ec;
-  --sidebar: #0a0e16;
-  --sidebar-foreground: #e9edf4;
-  --sidebar-primary: #f6bd35;
-  --sidebar-primary-foreground: #10151f;
-  --sidebar-accent: #141b28;
-  --sidebar-accent-foreground: #e9edf4;
-  --sidebar-border: #1c2432;
-  --sidebar-ring: #f6bd35;
+  --border: #222222;
+  --line: #1f1f1f;
+  --input: #2a2a2a;
+  --ring: #7fb0ee;
+  --chart-1: #6ba5f2;
+  --chart-2: #2f5d9c;
+  --chart-3: #a9ccf8;
+  --chart-4: #8a8a8a;
+  --chart-5: #fafafa;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #161616;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #222222;
+  --sidebar-ring: #7fb0ee;
 
   --radius: 0.5rem;
   --shadow-x: 0;
@@ -410,8 +410,8 @@
   }
 
   ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: var(--foreground);
+    color: var(--background);
   }
 }
 
@@ -545,21 +545,21 @@
   }
 }
 
-/* Yearly GitHub contribution heatmap: one sunflower ramp */
+/* Yearly GitHub contribution heatmap: one blue ramp */
 :root {
-  --graph-accent: #a06c00;
-  --graph-accent-2: #edc668;
-  --graph-accent-3: #d3950f;
-  --graph-frame: #d5d9e0;
-  --graph-muted: #586172;
+  --graph-accent: #1d4f9e;
+  --graph-accent-2: #a9ccf4;
+  --graph-accent-3: #4f8fe0;
+  --graph-frame: #dcdcdc;
+  --graph-muted: #666666;
 }
 
 .dark {
-  --graph-accent: #f9c74a;
-  --graph-accent-2: #6d5520;
-  --graph-accent-3: #b98c25;
-  --graph-frame: #263043;
-  --graph-muted: #939db0;
+  --graph-accent: #a9ccf8;
+  --graph-accent-2: #234a7d;
+  --graph-accent-3: #4f8fe0;
+  --graph-frame: #2a2a2a;
+  --graph-muted: #8c8c8c;
 }
 
 @utility graph-frame {
@@ -581,31 +581,50 @@
 
 /* ---------- Page frame ---------- */
 
-/* The sheet every page is ruled on. --rail is the title column; the intro
-   draws these same lines, so both read the values from here. */
+/* Every page is one ruled column. The intro draws these same lines, so both
+   read the values from here. */
 :root {
-  --sheet: 1040px;
-  --rail: 13rem;
+  --sheet: 768px;
   --header: 3.5rem;
 }
 
 .sheet {
+  position: relative;
   width: 100%;
   max-width: var(--sheet);
   margin-inline: auto;
+  background: var(--background);
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 800px) {
   .sheet {
     border-inline: 1px solid var(--line);
   }
+}
+
+/* Dot grid in the gutters, fading away from the column. */
+.gutters {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--input) 0.75px, transparent 0.8px);
+  background-size: 12px 12px;
+  background-position: center;
+  mask-image: linear-gradient(to right, transparent calc(50% - 540px), #000 calc(50% - 384px), #000 calc(50% + 384px), transparent calc(50% + 540px));
+}
+
+/* The strip between sections. */
+.band {
+  height: 1.5rem;
+  border-block: 1px solid var(--line);
+  background-image: repeating-linear-gradient(-45deg, var(--line) 0 1px, transparent 1px 7px);
 }
 
 /* A hairline drawn in by GSAP (components/section.tsx). */
 .rule {
   position: absolute;
   inset-inline: 0;
-  top: 0;
+  bottom: 0;
   height: 1px;
   background: var(--line);
   transform-origin: left;
@@ -620,21 +639,12 @@
 }
 
 .link:hover {
-  text-decoration-color: var(--primary);
+  text-decoration-color: currentColor;
 }
 
 :where(a, button, input, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-}
-
-/* The name, set the same way at every size it appears. */
-.wordmark {
-  display: inline-block;
-  font-weight: 700;
-  font-stretch: 110%;
-  letter-spacing: -0.03em;
-  line-height: 1;
 }
 
 /* Until the banner has drawn its first frame, hide the raw painting. */

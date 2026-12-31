@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { HoverList, HoverRow } from "@/components/hover-list"
 import { Section } from "@/components/section"
 import { gsap, motionOk, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { hackathonWins } from "@/lib/hackathons"
@@ -65,8 +64,8 @@ export function HackathonsSection() {
         const box = root.current?.getBoundingClientRect()
         if (!box || e.pointerType === "touch") return
         gsap.to(photo.current, {
-            x: gsap.utils.clamp(0, box.width - 256, e.clientX - box.left + 28),
-            y: e.clientY - box.top - 90,
+            x: gsap.utils.clamp(0, box.width - 192, e.clientX - box.left + 28),
+            y: e.clientY - box.top - 64,
             duration: motionOk() ? 0.5 : 0,
             ease: "power3.out",
         })
@@ -83,38 +82,30 @@ export function HackathonsSection() {
             }
         >
             <div ref={root} className="relative" onPointerMove={follow} onPointerLeave={() => setCurrent(null)}>
-                <HoverList className="max-md:pt-1">
-                    {wins.map((win, i) => (
-                        <HoverRow key={win.id} first={i === 0}>
-                            <div
-                                className="flex items-baseline justify-between gap-4"
-                                onPointerEnter={() => setCurrent(win.id)}
-                            >
-                                <div className="min-w-0">
-                                    <h3 className="text-lg leading-snug font-semibold">
-                                        <a
-                                            href={win.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="after:absolute after:inset-0"
-                                        >
-                                            {win.hackathon}
-                                        </a>
-                                    </h3>
-                                    {win.organizer && <p className="text-muted-foreground">{win.organizer}</p>}
-                                </div>
-                                <div className="shrink-0 text-right">
-                                    {win.prize && <p className="font-medium">{win.prize}</p>}
-                                    <p className="text-muted-foreground tabular-nums">{when(win.date)}</p>
-                                </div>
+                <ul>
+                    {wins.map((win) => (
+                        <li
+                            key={win.id}
+                            onPointerEnter={() => setCurrent(win.id)}
+                            className="relative flex items-baseline justify-between gap-4 border-line px-4 py-3.5 transition-colors not-first:border-t hover:bg-secondary/60 sm:px-6"
+                        >
+                            <div className="min-w-0">
+                                <h3 className="text-sm font-medium">
+                                    <a href={win.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+                                        {win.hackathon}
+                                        {win.prize && <span className="text-muted-foreground">, {win.prize}</span>}
+                                    </a>
+                                </h3>
+                                {win.organizer && <p className="mt-0.5 text-[0.8125rem] text-muted-foreground">{win.organizer}</p>}
                             </div>
-                        </HoverRow>
+                            <p className="shrink-0 font-mono text-xs text-muted-foreground">{when(win.date)}</p>
+                        </li>
                     ))}
-                </HoverList>
+                </ul>
                 <div
                     ref={photo}
                     aria-hidden="true"
-                    className="pointer-events-none invisible absolute top-0 left-0 z-20 h-44 w-64 overflow-hidden rounded-md border border-line bg-secondary opacity-0"
+                    className="pointer-events-none invisible absolute top-0 left-0 z-20 h-32 w-48 overflow-hidden rounded-md border border-line bg-secondary opacity-0"
                 >
                     {wins.map(({ id }) =>
                         photos[id] ? (

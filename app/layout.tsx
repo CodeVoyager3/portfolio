@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
-import { Anek_Latin, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { CursorWrapper } from "@/components/cursor-wrapper";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { introScript } from "@/lib/intro";
 
-// One family for everything. The width axis carries the wordmark.
-const anek = Anek_Latin({
+const geist = Geist({
   subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-anek',
+  variable: '--font-geist',
   display: 'swap',
 });
 
-// Only the contribution graph, which is drawn with characters.
+// Dates, counts, tags and the contribution graph.
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
   display: 'swap',
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -56,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anek.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <Providers>

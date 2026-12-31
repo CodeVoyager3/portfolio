@@ -21,9 +21,9 @@ export default async function HackathonsPage() {
                 as="h1"
                 id="all-hackathons"
                 title="Hackathons"
-                action={<p className="text-muted-foreground">The original posts, from LinkedIn</p>}
+                action="The original posts, from LinkedIn"
             >
-                <div className="grid items-start gap-5 px-5 pt-5 pb-10 md:grid-cols-2 md:px-7 md:pt-8">
+                <div className="grid items-start gap-4 px-4 py-5 sm:grid-cols-2 sm:px-6">
                     {hackathonWins.map((win) => (
                         <LinkedInPostEmbed key={win.id} win={win} initialEmbed={embeds[win.url]} />
                     ))}

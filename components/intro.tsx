@@ -1,17 +1,14 @@
 "use client"
 
 import { useRef } from "react"
-import { Letters, lettersOf } from "@/components/letters"
+import { DotMark, MARK_COLS } from "@/components/dot-mark"
 import { gsap, useGSAP } from "@/lib/gsap"
 import { announceReveal, INTRO_KEY } from "@/lib/intro"
-import { build, repair, shatter } from "@/lib/letter-acts"
-import { site } from "@/lib/site"
 
 /**
- * First visit only. The page's own rules are drawn, the name is built, broken
- * and fixed, then it travels to its place in the header. Nothing here is
- * thrown away: the lines and the name are the ones the page keeps.
- * Any key or click skips it.
+ * First visit only. The page's own rules are drawn and the name lights up on a
+ * dot matrix: built column by column, broken, then fixed. It then becomes the
+ * wordmark in the header. Any key or click skips it.
  */
 export function Intro() {
     const root = useRef<HTMLDivElement>(null)
@@ -22,11 +19,12 @@ export function Intro() {
             if (html.dataset.intro !== "play" || !root.current) return
 
             const q = gsap.utils.selector(root)
-            const letters = lettersOf(root.current)
-            const box = q("[data-word]")[0]
+            const dots = q("[data-dot]") as unknown as SVGRectElement[]
+            const mark = q("[data-mark]")[0]
             const acts = q("[data-act]")
             const showAct = (index: number) =>
                 acts.forEach((el, i) => gsap.set(el, { autoAlpha: i === index ? 1 : 0 }))
+            const loose = dots.filter(() => Math.random() < 0.34)
 
             const finish = () => {
                 html.dataset.intro = "done"
@@ -35,49 +33,58 @@ export function Intro() {
                 } catch {}
             }
 
-            // Where the wordmark sits in the header, relative to the big word.
-            const flight = () => {
-                const target = document.querySelector("[data-wordmark]")?.getBoundingClientRect()
-                const from = box.getBoundingClientRect()
-                if (!target) return { x: 0, y: 0, scale: 1 }
-                return {
-                    x: target.left - from.left,
-                    y: target.top - from.top,
-                    scale: target.height / from.height,
-                }
-            }
             let to = { x: 0, y: 0, scale: 1 }
+            const aim = () => {
+                const target = document.querySelector("[data-wordmark]")?.getBoundingClientRect()
+                const from = mark.getBoundingClientRect()
+                if (target) to = { x: target.left - from.left, y: target.top - from.top, scale: target.width / from.width }
+            }
 
-            gsap.set(box, { autoAlpha: 1 })
+            gsap.set(dots, { opacity: 0 })
+            gsap.set(mark, { autoAlpha: 1 })
             const tl = gsap.timeline({ defaults: { ease: "power3.inOut" }, onComplete: finish })
-            tl.fromTo(q("[data-line=v]"), { scaleY: 0 }, { scaleY: 1, duration: 0.8, stagger: 0.06 }, 0)
-                .fromTo(q("[data-line=h]"), { scaleX: 0 }, { scaleX: 1, duration: 0.8 }, 0.1)
-                .call(showAct, [0], 0.25)
-                .add(build(letters), 0.25)
-                .call(showAct, [1], 1.15)
-                .add(shatter(letters, 1.5), 1.15)
-                .call(showAct, [2], 1.6)
-                .add(repair(letters), 1.6)
-                .call(showAct, [-1], 2.2)
-                .call(() => {
-                    to = flight()
-                    announceReveal()
-                }, undefined, 2.25)
+            tl.fromTo(q("[data-line=v]"), { scaleY: 0 }, { scaleY: 1, duration: 0.7 }, 0)
+                .fromTo(q("[data-line=h]"), { scaleX: 0 }, { scaleX: 1, duration: 0.7 }, 0.1)
+                .from(q("[data-panel]"), { opacity: 0, duration: 0.4, ease: "none" }, 0.1)
+                .call(showAct, [0], 0.3)
                 .to(
-                    box,
-                    {
-                        x: () => to.x,
-                        y: () => to.y,
-                        scale: () => to.scale,
-                        duration: 0.8,
-                        ease: "power4.inOut",
-                    },
-                    2.26
+                    dots,
+                    { opacity: 1, duration: 0.01, delay: (_, el: SVGRectElement) => (Number(el.dataset.dot) / MARK_COLS) * 0.7 },
+                    0.3
                 )
-                .to(q("[data-ground]"), { autoAlpha: 0, duration: 0.5, ease: "power1.out" }, 2.5)
+                .call(showAct, [1], 1.15)
+                .to(
+                    loose,
+                    {
+                        x: () => gsap.utils.random(-3, 3, 1),
+                        y: () => gsap.utils.random(-3, 3, 1),
+                        opacity: () => gsap.utils.random(0.25, 1),
+                        duration: 0.14,
+                        ease: "steps(3)",
+                    },
+                    1.15
+                )
+                .call(showAct, [2], 1.5)
+                .to(loose, { x: 0, y: 0, opacity: 1, duration: 0.24, ease: "steps(5)", stagger: { amount: 0.18, from: "random" } }, 1.5)
+                .to(q("[data-panel]"), { opacity: 0, duration: 0.2, ease: "none" }, 2)
+                .call(showAct, [-1], 2)
+                .call(
+                    () => {
+                        aim()
+                        announceReveal()
+                    },
+                    undefined,
+                    2.1
+                )
+                .to(
+                    mark,
+                    { x: () => to.x, y: () => to.y, scale: () => to.scale, duration: 0.7, ease: "power4.inOut" },
+                    2.11
+                )
+                .to(q("[data-ground]"), { autoAlpha: 0, duration: 0.45, ease: "power1.out" }, 2.3)
 
             const skip = () => {
-                if (tl.time() < 2.2) tl.seek(2.2, false)
+                if (tl.time() < 2.05) tl.seek(2.05, false)
             }
             window.addEventListener("pointerdown", skip)
             window.addEventListener("keydown", skip)
@@ -93,20 +100,16 @@ export function Intro() {
         <div ref={root} className="intro fixed inset-0 z-[90]" aria-hidden="true">
             <div data-ground className="absolute inset-0 bg-background">
                 <div className="relative mx-auto h-full w-full max-w-(--sheet)">
-                    <i data-line="v" className="absolute inset-y-0 left-0 hidden w-px origin-top [transform:scaleY(0)] bg-line min-[1080px]:block" />
-                    <i data-line="v" className="absolute inset-y-0 left-(--rail) hidden w-px origin-bottom [transform:scaleY(0)] bg-line md:block" />
-                    <i data-line="v" className="absolute inset-y-0 right-0 hidden w-px origin-top [transform:scaleY(0)] bg-line min-[1080px]:block" />
-                    <i data-line="h" className="absolute inset-x-0 top-(--header) h-px origin-left [transform:scaleX(0)] bg-line" />
+                    <i data-line="v" className="absolute inset-y-0 left-0 hidden w-px origin-top [transform:scaleY(0)] bg-line min-[800px]:block" />
+                    <i data-line="v" className="absolute inset-y-0 right-0 hidden w-px origin-bottom [transform:scaleY(0)] bg-line min-[800px]:block" />
+                    <i data-line="h" className="absolute inset-x-0 top-[calc(var(--header)-1px)] h-px origin-left [transform:scaleX(0)] bg-line" />
                 </div>
             </div>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span
-                    data-word
-                    className="wordmark invisible origin-top-left text-[clamp(3.75rem,16vw,10rem)]"
-                >
-                    <Letters text={site.shortName} />
-                </span>
-                <span className="relative mt-5 h-7 w-20 text-center text-lg text-muted-foreground">
+                <div data-mark className="invisible w-[min(72vw,30rem)] origin-top-left">
+                    <DotMark panel />
+                </div>
+                <span className="relative mt-8 h-5 w-16 text-center font-mono text-xs leading-5 text-muted-foreground">
                     {["build", "break", "fix"].map((act) => (
                         <span key={act} data-act className="invisible absolute inset-0">
                             {act}

@@ -108,14 +108,14 @@ export function LinkedInPostEmbed({
           />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="flex items-center gap-1.5">
-              <p className="truncate text-[0.9375rem] font-semibold text-foreground">
+              <p className="truncate text-[0.8125rem] font-semibold text-foreground">
                 {embed?.authorName || "Amritesh Kumar Rai"}
               </p>
               <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-[#0A66C2] text-white">
                 <Linkedin className="h-2.5 w-2.5" aria-hidden="true" />
               </span>
             </div>
-            <p className="truncate text-[0.8125rem] text-muted-foreground">
+            <p className="truncate text-xs text-muted-foreground">
               {win.repost ? "Reposted on LinkedIn" : "LinkedIn post"}
               {displayDate ? ` · ${displayDate}` : ""}
             </p>
@@ -125,7 +125,7 @@ export function LinkedInPostEmbed({
         {/* Post Text */}
             <div className="px-4 pt-3">
               <p
-                className={`whitespace-pre-line text-[0.9375rem] leading-relaxed text-foreground ${
+                className={`whitespace-pre-line text-[0.8125rem] leading-relaxed text-foreground ${
                   !expanded && isLongText ? "line-clamp-4" : ""
                 }`}
               >
@@ -274,7 +274,7 @@ export function LinkedInPostEmbed({
         {/* Engagement Row (Likes & Comments) */}
         {(embed?.likes !== null || embed?.comments !== null) &&
           (embed?.likes !== undefined || embed?.comments !== undefined) && (
-            <div className="flex items-center gap-4 px-4 pt-2.5 text-[0.8125rem] text-muted-foreground">
+            <div className="flex items-center gap-4 px-4 pt-2.5 text-xs text-muted-foreground">
               {embed.likes !== null && (
                 <span className="inline-flex items-center gap-1">
                   <Heart
@@ -305,7 +305,7 @@ export function LinkedInPostEmbed({
                 {win.hackathon}
               </h3>
               {win.organizer && (
-                <p className="truncate text-[0.8125rem] text-muted-foreground">
+                <p className="truncate text-xs text-muted-foreground">
                   {win.organizer}
                 </p>
               )}

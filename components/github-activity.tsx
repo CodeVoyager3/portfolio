@@ -81,9 +81,9 @@ export function GitHubActivitySection({ username = site.githubUser }: { username
       }
     >
       {/* Fixed height, so the page below does not jump when the year loads. */}
-      <div className="flex min-h-[13.5rem] flex-col justify-center px-5 py-5 md:px-7" aria-busy={loading}>
+      <div className="flex min-h-[12rem] flex-col justify-center px-4 py-5 sm:px-6" aria-busy={loading}>
         {error ? (
-          <p className="text-muted-foreground">The contribution graph isn&apos;t loading right now.</p>
+          <p className="text-sm text-muted-foreground">The contribution graph isn&apos;t loading right now.</p>
         ) : (
           !loading && (
             <GraphActivity
@@ -92,7 +92,7 @@ export function GitHubActivitySection({ username = site.githubUser }: { username
               palette="multi"
               frame="none"
               caption={`${days.reduce((sum, d) => sum + d.count, 0).toLocaleString("en-US")} contributions in the last year`}
-              className="text-[0.8125rem]"
+              className="text-xs"
             />
           )
         )}

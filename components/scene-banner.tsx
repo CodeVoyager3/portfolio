@@ -5,19 +5,19 @@ import Image from "next/image"
 import { gsap, motionOk, useGSAP } from "@/lib/gsap"
 import { onReveal } from "@/lib/intro"
 
-const CELL = 7
-/** Radius at which neighbouring dots close every gap. */
-const FULL = CELL * 0.72
-const LENS = 130
+const CELL = 4
+const LENS = 110
 /** The moon, or the tall cloud by day: the reveal spreads from here. */
-const ORIGIN = { x: 0.665, y: 0.15 }
+const ORIGIN = { x: 0.665, y: 0.25 }
+/** Ordered 4 by 4 dither, so the painting breaks up into a regular pixel grid. */
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16)
 
 const clamp = gsap.utils.clamp(0, 1)
 const smooth = (t: number) => t * t * (3 - 2 * t)
 
 /**
- * The painting dissolves into the page through dots in the page's own colour.
- * The dots shrink around the pointer, so the picture comes back under it.
+ * The painting dissolves into the page through dithered pixels in the page's
+ * own colour. They clear around the pointer, so the picture comes back under it.
  */
 export function SceneBanner() {
     const root = useRef<HTMLDivElement>(null)
@@ -41,9 +41,9 @@ export function SceneBanner() {
                 ctx.fillStyle = ground
                 ctx.beginPath()
                 const reach = Math.hypot(width, height)
-                for (let y = CELL / 2; y < height + CELL; y += CELL) {
-                    const rest = smooth(clamp((y / height - 0.5) / 0.48))
-                    for (let x = CELL / 2; x < width + CELL; x += CELL) {
+                for (let row = 0, y = 0; y < height; row++, y += CELL) {
+                    const rest = smooth(clamp((y / height - 0.34) / 0.6))
+                    for (let col = 0, x = 0; x < width; col++, x += CELL) {
                         let cover = rest
                         if (state.reveal < 1) {
                             const d = Math.hypot(x - width * ORIGIN.x, y - height * ORIGIN.y) / reach
@@ -53,10 +53,7 @@ export function SceneBanner() {
                             const near = 1 - Math.hypot(x - state.x, y - state.y) / LENS
                             if (near > 0) cover *= 1 - smooth(near) * state.lens
                         }
-                        const r = cover * FULL
-                        if (r < 0.25) continue
-                        ctx.moveTo(x + r, y)
-                        ctx.arc(x, y, r, 0, Math.PI * 2)
+                        if (cover > BAYER[(row % 4) * 4 + (col % 4)]) ctx.rect(x, y, CELL, CELL)
                     }
                 }
                 ctx.fill()
@@ -126,7 +123,7 @@ export function SceneBanner() {
     )
 
     return (
-        <div ref={root} className="relative h-48 overflow-hidden sm:h-72">
+        <div ref={root} className="relative h-36 overflow-hidden sm:h-44">
             {/* Taller than its frame so the parallax has room to move. */}
             <div data-scene className="absolute inset-x-0 -top-[6%] h-[108%]">
                 <Image
@@ -134,7 +131,7 @@ export function SceneBanner() {
                     alt="Painted farmland under a bright summer sky, a sunflower beside the path"
                     fill
                     loading="eager"
-                    sizes="(min-width: 1080px) 1040px, 100vw"
+                    sizes="(min-width: 800px) 768px, 100vw"
                     className="object-cover object-[60%_0%] dark:hidden"
                 />
                 <Image
@@ -142,7 +139,7 @@ export function SceneBanner() {
                     alt="The same farmland at night under a full moon"
                     fill
                     loading="eager"
-                    sizes="(min-width: 1080px) 1040px, 100vw"
+                    sizes="(min-width: 800px) 768px, 100vw"
                     className="hidden object-cover object-[60%_0%] dark:block"
                 />
             </div>

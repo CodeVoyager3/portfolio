@@ -12,7 +12,7 @@ export function Logo({ src, name, className = "" }: { src: string; name: string;
 
     return (
         <span
-            className={`flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-white text-lg font-semibold text-[#10151f] ${className}`}
+            className={`flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-white text-sm font-semibold text-[#10151f] ${className}`}
         >
             {failed ? (
                 name[0]
