@@ -97,25 +97,25 @@ export function LinkedInPostEmbed({
 
   return (
     <>
-      <article className="w-full overflow-hidden rounded-xl border border-black/10 bg-white transition-colors duration-300 hover:border-black/25 dark:border-white/10 dark:bg-[#0a0a0a] dark:hover:border-white/25">
+      <article className="w-full overflow-hidden rounded-md border border-line bg-card transition-colors duration-300 hover:border-input">
         {/* Post Author Header */}
         <div className="flex items-center gap-2.5 px-4 pt-4">
           <img
             src="https://github.com/CodeVoyager3.png"
             alt={embed?.authorName || "Amritesh Kumar Rai"}
             referrerPolicy="no-referrer"
-            className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-black/10 dark:ring-white/15"
+            className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-line"
           />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="flex items-center gap-1.5">
-              <p className="truncate text-[13px] font-semibold text-black/85 dark:text-white/90">
+              <p className="truncate text-[0.8125rem] font-semibold text-foreground">
                 {embed?.authorName || "Amritesh Kumar Rai"}
               </p>
               <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] bg-[#0A66C2] text-white">
                 <Linkedin className="h-2.5 w-2.5" aria-hidden="true" />
               </span>
             </div>
-            <p className="truncate text-[11px] text-neutral-500 dark:text-neutral-400">
+            <p className="truncate text-xs text-muted-foreground">
               {win.repost ? "Reposted on LinkedIn" : "LinkedIn post"}
               {displayDate ? ` · ${displayDate}` : ""}
             </p>
@@ -125,7 +125,7 @@ export function LinkedInPostEmbed({
         {/* Post Text */}
             <div className="px-4 pt-3">
               <p
-                className={`whitespace-pre-line text-sm leading-relaxed text-black/80 dark:text-white/85 ${
+                className={`whitespace-pre-line text-[0.8125rem] leading-relaxed text-foreground ${
                   !expanded && isLongText ? "line-clamp-4" : ""
                 }`}
               >
@@ -135,9 +135,9 @@ export function LinkedInPostEmbed({
                 <button
                   type="button"
                   onClick={() => setExpanded((v) => !v)}
-                  className="mt-1 text-xs font-medium text-neutral-500 transition-colors hover:text-black dark:text-neutral-400 dark:hover:text-white"
+                  className="mt-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  {expanded ? "Show less" : "...see more"}
+                  {expanded ? "Show less" : "Show more"}
                 </button>
               )}
             </div>
@@ -149,7 +149,7 @@ export function LinkedInPostEmbed({
                   <button
                     type="button"
                     onClick={() => setLightboxIndex(0)}
-                    className="group relative block w-full overflow-hidden rounded-lg border border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-900"
+                    className="group relative block w-full overflow-hidden rounded-sm border border-line bg-secondary"
                   >
                     <img
                       src={visibleImages[0]}
@@ -168,13 +168,13 @@ export function LinkedInPostEmbed({
                 )}
 
                 {visibleImages.length === 2 && (
-                  <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-lg">
+                  <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-sm">
                     {visibleImages.map((src, idx) => (
                       <button
                         key={src}
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
-                        className="group relative aspect-[4/3] w-full overflow-hidden border border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-900"
+                        className="group relative aspect-[4/3] w-full overflow-hidden border border-line bg-secondary"
                       >
                         <img
                           src={src}
@@ -192,11 +192,11 @@ export function LinkedInPostEmbed({
                 )}
 
                 {visibleImages.length === 3 && (
-                  <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-lg">
+                  <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-sm">
                     <button
                       type="button"
                       onClick={() => setLightboxIndex(0)}
-                      className="group relative col-span-2 aspect-[16/9] w-full overflow-hidden border border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-900"
+                      className="group relative col-span-2 aspect-[16/9] w-full overflow-hidden border border-line bg-secondary"
                     >
                       <img
                         src={visibleImages[0]}
@@ -217,7 +217,7 @@ export function LinkedInPostEmbed({
                         key={src}
                         type="button"
                         onClick={() => setLightboxIndex(idx + 1)}
-                        className="group relative aspect-[4/3] w-full overflow-hidden border border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-900"
+                        className="group relative aspect-[4/3] w-full overflow-hidden border border-line bg-secondary"
                       >
                         <img
                           src={src}
@@ -235,7 +235,7 @@ export function LinkedInPostEmbed({
                 )}
 
                 {visibleImages.length >= 4 && (
-                  <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-lg">
+                  <div className="grid grid-cols-2 gap-1.5 overflow-hidden rounded-sm">
                     {visibleImages.map((src, idx) => {
                       const isLastWithMore = idx === 3 && extraCount > 0
                       return (
@@ -243,7 +243,7 @@ export function LinkedInPostEmbed({
                           key={src}
                           type="button"
                           onClick={() => setLightboxIndex(idx)}
-                          className="group relative aspect-[4/3] w-full overflow-hidden border border-black/10 bg-neutral-100 dark:border-white/10 dark:bg-neutral-900"
+                          className="group relative aspect-[4/3] w-full overflow-hidden border border-line bg-secondary"
                         >
                           <img
                             src={src}
@@ -274,7 +274,7 @@ export function LinkedInPostEmbed({
         {/* Engagement Row (Likes & Comments) */}
         {(embed?.likes !== null || embed?.comments !== null) &&
           (embed?.likes !== undefined || embed?.comments !== undefined) && (
-            <div className="flex items-center gap-4 px-4 pt-2.5 text-[11px] text-neutral-500 dark:text-neutral-400">
+            <div className="flex items-center gap-4 px-4 pt-2.5 text-xs text-muted-foreground">
               {embed.likes !== null && (
                 <span className="inline-flex items-center gap-1">
                   <Heart
@@ -294,18 +294,18 @@ export function LinkedInPostEmbed({
           )}
 
         {/* Hackathon Metadata Footer */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-black/5 bg-black/[0.015] px-4 py-3 dark:border-white/5 dark:bg-white/[0.02]">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-line px-4 py-3">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             <Trophy
-              className="h-4 w-4 shrink-0 text-[#f6821f]"
+              className="h-4 w-4 shrink-0 text-primary"
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1 leading-tight">
-              <h3 className="truncate text-sm font-semibold text-black/85 dark:text-white/90">
+              <h3 className="truncate text-sm font-semibold text-foreground">
                 {win.hackathon}
               </h3>
               {win.organizer && (
-                <p className="truncate text-[11px] text-neutral-500 dark:text-neutral-400">
+                <p className="truncate text-xs text-muted-foreground">
                   {win.organizer}
                 </p>
               )}
@@ -318,7 +318,7 @@ export function LinkedInPostEmbed({
                 Repost
               </AnimatedBadge>
             ) : win.prize ? (
-              <AnimatedBadge status="success" size="sm" showIcon={false}>
+              <AnimatedBadge status="neutral" size="sm" showIcon={false}>
                 {win.prize}
               </AnimatedBadge>
             ) : null}
@@ -326,7 +326,7 @@ export function LinkedInPostEmbed({
               href={win.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-medium text-neutral-600 transition-colors hover:text-[#f6821f] dark:text-neutral-300"
+              className="inline-flex shrink-0 items-center gap-0.5 text-[0.875rem] font-medium link"
             >
               View post
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

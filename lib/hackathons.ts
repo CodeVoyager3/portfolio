@@ -16,7 +16,7 @@ export const hackathonWins: HackathonWin[] = [
     id: "codeveda",
     hackathon: "Code Veda 2.0",
     organizer: "ThoughtWorks · Gurugram",
-    prize: "3rd Place",
+    prize: "3rd place",
     date: "2026-04-14",
     headline: "Back-to-back wins… and this time, we secured 3rd Place 🏆🔥",
     url: "https://www.linkedin.com/posts/amritesh-dev_hackathon-codeveda-adgips-activity-7449869015495368705-3TH-",
@@ -33,7 +33,7 @@ export const hackathonWins: HackathonWin[] = [
     id: "duality",
     hackathon: "Duality Hackathon",
     organizer: "Genesis × Duality AI · Google for Developers",
-    prize: "1st Position",
+    prize: "1st place",
     date: "2026-01-08",
     headline:
       "Thrilled to announce that our team clinched 1st position 🥇 at the Duality Hackathon organized by Genesis, in collaboration with Duality AI and supported by Google for Developers!",

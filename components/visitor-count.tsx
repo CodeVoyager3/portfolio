@@ -29,8 +29,7 @@ export function VisitorCount() {
     if (count === null) return null
 
     return (
-        <p className="inline-flex items-center gap-1.5 text-xs tabular-nums text-black/50 dark:text-white/50">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2ca64b]" aria-hidden="true" />
+        <p className="tabular-nums">
             {count.toLocaleString("en-US")} {count === 1 ? "visitor" : "visitors"}
         </p>
     )

@@ -1,52 +1,67 @@
-import { BlurFade } from "@/components/motion/animated-group"
-import { DataService } from "@/lib/data-service"
-import { SectionHeading } from "@/components/ui/section-heading"
-import { GitHubProjectCard } from "@/components/project-card"
-import { FlameSticker } from "@/components/sticker-decor"
-import { ViewAllProjects } from "@/components/view-all-projects"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { FaGithub } from "react-icons/fa6"
+import { DemoVideo } from "@/components/demo-video"
+import { Section } from "@/components/section"
+import { TechIcon } from "@/components/tech-icons"
+import { Tag } from "@/components/ui-bits"
+import { featured } from "@/lib/site"
 
-export async function ProjectsSection() {
-    const projects = await DataService.getFeaturedProjects();
+const out = { target: "_blank", rel: "noopener noreferrer" }
+const pill =
+    "inline-flex h-6 items-center gap-1 rounded-md border border-line px-1.5 text-xs font-medium transition-colors hover:border-foreground/30 hover:bg-secondary"
 
+export function FeaturedProjects() {
     return (
-        <section className="w-full mb-16">
-            {/* Section Header */}
-            <BlurFade delay={0}>
-                <div className="relative">
-                    <FlameSticker
-                        size={48}
-                        peel
-                        className="absolute -top-5 right-0 sm:-top-6 sm:-right-6 rotate-12 z-20 sm:scale-125 origin-bottom-left"
-                        aria-label="Flame sticker"
-                    />
-                    <SectionHeading
-                        eyebrow="02"
-                        title="Featured Projects"
-                    />
-                </div>
-            </BlurFade>
+        <div className="grid sm:grid-cols-2">
+            {featured.map(({ id, name, summary, live, code, demo, tech }) => (
+                <article key={id} className="group border-line p-4 max-sm:not-first:border-t sm:not-first:border-l">
+                    <div className="relative overflow-hidden rounded-lg border border-line bg-[url(/projects/sky-day.png)] bg-cover bg-center px-5 py-4 dark:bg-[url(/projects/sky-night.png)]">
+                        <DemoVideo src={`/projects/${id}.mp4`} poster={`/projects/${id}.webp`} label={demo} />
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-3">
+                        <h3 className="text-[0.9375rem] font-semibold tracking-tight">
+                            <a href={live} {...out} className="link decoration-transparent">
+                                {name}
+                            </a>
+                        </h3>
+                        <div className="flex gap-1.5">
+                            <a href={live} {...out} className={pill} aria-label={`${name}, live site`}>
+                                Live
+                            </a>
+                            <a href={code} {...out} className={pill} aria-label={`${name}, code on GitHub`}>
+                                <FaGithub className="size-3" aria-hidden="true" />
+                                Code
+                            </a>
+                        </div>
+                    </div>
+                    <p className="mt-1.5 text-[0.8125rem] leading-[1.55] text-muted-foreground">{summary}</p>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                        {tech.map((t) => (
+                            <li key={t}>
+                                <Tag icon={<TechIcon name={t} />} className="h-[1.375rem] px-1.5 text-[0.6875rem]">
+                                    {t}
+                                </Tag>
+                            </li>
+                        ))}
+                    </ul>
+                </article>
+            ))}
+        </div>
+    )
+}
 
-            {/* Projects Grid */}
-            {projects.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 group">
-                    {projects.map((project, index) => (
-                        <BlurFade key={project.repoId} delay={0.1 + index * 0.1}>
-                            <GitHubProjectCard project={project} />
-                        </BlurFade>
-                    ))}
-                </div>
-            ) : (
-                <div className="text-center py-10 text-neutral-500 dark:text-neutral-400">
-                    <p>No published projects yet. Sync your GitHub repos from the admin dashboard.</p>
-                </div>
-            )}
-
-            {/* View All */}
-            <BlurFade delay={0.1}>
-                <div className="mt-8 flex justify-center">
-                    <ViewAllProjects />
-                </div>
-            </BlurFade>
-        </section>
+export function ProjectsSection() {
+    return (
+        <Section id="projects" title="Projects">
+            <FeaturedProjects />
+            <Link
+                href="/projects"
+                className="group flex h-11 items-center justify-center gap-1.5 border-t border-line text-[0.8125rem] font-medium transition-colors hover:bg-secondary"
+            >
+                See all projects
+                <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+        </Section>
     )
 }
