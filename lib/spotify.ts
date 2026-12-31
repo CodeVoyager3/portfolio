@@ -46,10 +46,13 @@ export const getLastFmNowPlaying = async () => {
       images.find((img: { size: string }) => img.size === 'extralarge') ||
       images.find((img: { size: string }) => img.size === 'large') ||
       images[images.length - 1];
-    const albumImageUrl = imageObj?.['#text'] || '';
+    // Last.fm sends a grey star when it has no art. Treat that as no art.
+    const art: string = imageObj?.['#text'] || '';
+    const albumImageUrl = art.includes('2a96cbd8b46e442fc41c2b86b821562f') ? '' : art;
 
-    // Spotify search URL or Last.fm track link
-    const songUrl = track.url || `https://open.spotify.com/search/${encodeURIComponent(`${title} ${artist}`)}`;
+    // Last.fm is only the free data source for Spotify listening, so the row
+    // opens the song in Spotify. Last.fm has no Spotify track ID, hence a search.
+    const songUrl = `https://open.spotify.com/search/${encodeURIComponent(`${title} ${artist}`.trim())}`;
 
     return {
       isPlaying,
