@@ -26,6 +26,17 @@ describe('getLastFmNowPlaying', () => {
         expect(await lastFm(track(art))).toMatchObject({ isPlaying: false, isRecentlyPlayed: true })
     })
 
+    it('passes on why Last.fm refused, even with a 200 status', async () => {
+        vi.resetModules()
+        vi.stubEnv('LASTFM_API_KEY', ' key\n')
+        vi.stubEnv('LASTFM_USERNAME', 'someone ')
+        const request = vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: 17, message: 'Login: User required to be logged in' })))
+        vi.stubGlobal('fetch', request)
+        const { getLastFmNowPlaying } = await import('@/lib/spotify')
+        await expect(getLastFmNowPlaying()).rejects.toThrow('Last.fm error 17: Login: User required to be logged in')
+        expect(request.mock.calls[0][0]).toContain('user=someone&api_key=key&')
+    })
+
     it('opens the song in Spotify, not on Last.fm', async () => {
         expect((await lastFm(track('')))?.songUrl).toBe('https://open.spotify.com/search/Song%20Artist')
     })
