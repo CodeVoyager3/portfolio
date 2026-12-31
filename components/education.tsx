@@ -5,7 +5,7 @@ export function EducationSection() {
     return (
         <Section id="education" title="Education">
             <Entry
-                logo="https://it.mait.ac.in/images/logo_small_trans.png"
+                logo="/logos/mait.webp"
                 name="Maharaja Agrasen Institute of Technology"
                 href="https://mait.ac.in/"
                 detail="B.Tech in Computer Science and Engineering, GGSIPU"

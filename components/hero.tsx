@@ -54,19 +54,34 @@ function Roles() {
 
     useGSAP(
         () => {
-            const roles = gsap.utils.toArray<HTMLElement>("[data-role]")
             if (!motionOk()) return
-            return onReveal(() => {
-                const tl = gsap.timeline({ repeat: -1 })
-                roles.forEach((role, i) => {
-                    const next = roles[(i + 1) % roles.length]
-                    tl.to(role, { autoAlpha: 0, y: -5, filter: "blur(4px)", duration: 0.3, ease: "power2.in" }, "+=2.6").fromTo(
-                        next,
-                        { autoAlpha: 0, y: 5, filter: "blur(4px)" },
-                        { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power2.out", immediateRender: false }
-                    )
-                })
+            const roles = gsap.utils.toArray<HTMLElement>("[data-role]")
+            let current = 0
+            let timer: gsap.core.Tween | undefined
+
+            // One swap at a time, then the next is scheduled. A repeating
+            // timeline rewinds every swap at once and leaves all roles showing.
+            const swap = () => {
+                const from = roles[current]
+                current = (current + 1) % roles.length
+                gsap.to(from, { autoAlpha: 0, y: -5, filter: "blur(4px)", duration: 0.3, ease: "power2.in" })
+                gsap.fromTo(
+                    roles[current],
+                    { autoAlpha: 0, y: 5, filter: "blur(4px)" },
+                    { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.4, delay: 0.3, ease: "power2.out" }
+                )
+                timer = gsap.delayedCall(3.4, swap)
+            }
+            const off = onReveal(() => {
+                timer = gsap.delayedCall(2.8, swap)
             })
+
+            return () => {
+                off()
+                timer?.kill()
+                gsap.killTweensOf(roles)
+                gsap.set(roles, { clearProps: "all" })
+            }
         },
         { scope: root }
     )
