@@ -5,6 +5,7 @@ import {
   getLastFmNowPlaying,
   isSpotifyConfigured,
   isLastFmConfigured,
+  missingLastFmSettings,
 } from '@/lib/spotify';
 
 export const dynamic = 'force-dynamic';
@@ -21,9 +22,14 @@ export interface SpotifyTrackResponse {
   durationMs?: number;
   isRecentlyPlayed?: boolean;
   configured: boolean;
+  /** Why there is no track, for checking /api/spotify in a browser. */
+  problem?: string;
 }
 
 export async function GET() {
+  let problem = isLastFmConfigured
+    ? undefined
+    : `Not set on this deployment: ${missingLastFmSettings.join(', ')}`;
 
   // 1. If Last.fm is configured, try it first (no Spotify Premium required)
   if (isLastFmConfigured) {
@@ -48,8 +54,10 @@ export async function GET() {
           }
         );
       }
+      problem = 'Last.fm has no listening history for this username';
     } catch (err) {
-      console.error('Error in Last.fm route handler:', err);
+      console.error('Last.fm failed:', err);
+      problem = err instanceof Error ? err.message : 'Last.fm request failed';
     }
   }
 
@@ -127,6 +135,7 @@ export async function GET() {
         {
           isPlaying: false,
           configured: true,
+          problem,
         },
         {
           headers: {
@@ -143,7 +152,8 @@ export async function GET() {
   return NextResponse.json<SpotifyTrackResponse>(
     {
       isPlaying: false,
-      configured: false,
+      configured: isLastFmConfigured || isSpotifyConfigured,
+      problem,
     },
     {
       headers: {
