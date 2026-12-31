@@ -5,6 +5,7 @@ import { Providers } from "./providers";
 import { CursorWrapper } from "@/components/cursor-wrapper";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { introScript } from "@/lib/intro";
+import { site } from "@/lib/site";
 
 const geist = Geist({
   subsets: ['latin'],
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Amritesh | Full Stack Developer",
     description: "Portfolio of Amritesh Kumar Rai - Full Stack Developer",
-    url: "https://amritesh.dev",
+    url: site.url,
     siteName: "Amritesh Portfolio",
     images: [
       {
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     description: "Portfolio of Amritesh Kumar Rai - Full Stack Developer",
     images: ["/og-image.png"],
   },
-  metadataBase: new URL("https://amritesh.dev"),
+  metadataBase: new URL(site.url),
 };
 
 export default function RootLayout({

@@ -1,4 +1,6 @@
 export const site = {
+    /** Public address, used for share images, the sitemap and robots.txt. */
+    url: "https://amritesh.vercel.app",
     name: "Amritesh Kumar Rai",
     shortName: "Amritesh",
     roles: ["Full-stack AI engineer", "Open-source contributor", "CS student at MAIT"],
