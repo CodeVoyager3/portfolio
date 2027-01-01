@@ -15,7 +15,8 @@ export function useSpotify(pollIntervalMs = 7000) {
         throw new Error(`Failed to fetch Spotify data: ${res.status}`);
       }
       const json: SpotifyTrackResponse = await res.json();
-      setData(json);
+      // A failed lookup must not wipe the song already on screen.
+      setData((current) => (json.problem && !json.title && current?.title ? { ...current, isPlaying: false } : json));
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err : new Error("Unknown error"));

@@ -1,11 +1,26 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+// Stands in for Next's cache: remembers the last good answer and returns it if a refresh fails.
+vi.mock('next/cache', () => ({
+    unstable_cache: (load: () => Promise<unknown>) => {
+        let kept: unknown
+        return async () => {
+            try {
+                kept = await load()
+            } catch (err) {
+                if (kept === undefined) throw err
+            }
+            return kept
+        }
+    },
+}))
+
 const spotifyKeys = { SPOTIFY_CLIENT_ID: 'id', SPOTIFY_CLIENT_SECRET: 'secret', SPOTIFY_REFRESH_TOKEN: 'token' }
 
 async function get(env: Record<string, string>, answers: (url: string) => Response) {
     vi.resetModules()
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    for (const key of ['LISTENBRAINZ_USERNAME', 'LASTFM_API_KEY', 'LASTFM_USERNAME', ...Object.keys(spotifyKeys)]) vi.stubEnv(key, env[key] ?? '')
+    for (const key of ['LISTENBRAINZ_USERNAME', 'LISTENBRAINZ_TOKEN', 'LASTFM_API_KEY', 'LASTFM_USERNAME', ...Object.keys(spotifyKeys)]) vi.stubEnv(key, env[key] ?? '')
     vi.stubGlobal('fetch', vi.fn(async (url: string) => answers(url)))
     const { GET } = await import('./route')
     return (await GET()).json()
@@ -67,6 +82,41 @@ describe('GET /api/spotify', () => {
             const body = await get(env, (u) => (u.includes('/oembed') ? refused() : u.includes('playing-now') ? payload() : payload(listen)))
             expect(body).toMatchObject({ isPlaying: false, isRecentlyPlayed: true, title: 'Song' })
             expect(body.albumImageUrl).toBeUndefined()
+        })
+
+        it.each([
+            ['fails', () => new Response('{}', { status: 500 }), 'ListenBrainz error 500: no details'],
+            ['has no name', () => payload({ track_metadata: { artist_name: 'Artist' } }), 'ListenBrainz sent a playing song without a name'],
+        ])('keeps the last song when the live one %s', async (_, live, problem) => {
+            const body = await get(env, (u) => (u.includes('/oembed') ? refused() : u.includes('playing-now') ? live() : payload(listen)))
+            expect(body).toMatchObject({ isPlaying: false, title: 'Song', problem })
+        })
+
+        const browserCheck = () => new Response('<!DOCTYPE html><title>Verifying your browser</title>', { status: 200 })
+
+        it('asks again when it gets a browser check', async () => {
+            let first = true
+            const body = await get(env, (u) => {
+                if (u.includes('/oembed')) return refused()
+                if (!first) return payload(listen)
+                first = false
+                return browserCheck()
+            })
+            expect(body).toMatchObject({ isPlaying: true, title: 'Song' })
+            expect(body.problem).toBeUndefined()
+        })
+
+        it('keeps showing the last song while the browser check persists', async () => {
+            let blocked = false
+            await get(env, (u) => (blocked ? browserCheck() : u.includes('/oembed') ? refused() : u.includes('playing-now') ? payload() : payload(listen)))
+            blocked = true
+            const { GET } = await import('./route')
+            expect(await (await GET()).json()).toMatchObject({
+                isPlaying: false,
+                isRecentlyPlayed: true,
+                title: 'Song',
+                problem: 'ListenBrainz sent a browser check instead of data',
+            })
         })
 
         it('never links anywhere but Spotify', async () => {
