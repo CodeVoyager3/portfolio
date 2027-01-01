@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { findArtByName, type Song } from '@/lib/album-art';
 
 /**
  * Free source for live Spotify listening. ListenBrainz watches the connected
@@ -57,8 +58,8 @@ const lastListen = unstable_cache(
 
 const isSpotifyTrack = (url?: string) => Boolean(url?.startsWith('https://open.spotify.com/track/'));
 
-/** Album art: Spotify's public embed data, then the Cover Art Archive. */
-async function findArt(spotifyUrl: string | undefined, mapping: Listen['track_metadata']['mbid_mapping']) {
+/** Album art: Spotify's public embed data, the Cover Art Archive, then a search by name. */
+async function findArt(song: Song, spotifyUrl: string | undefined, mapping: Listen['track_metadata']['mbid_mapping']) {
   if (spotifyUrl) {
     try {
       const res = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(spotifyUrl)}`, {
@@ -67,12 +68,12 @@ async function findArt(spotifyUrl: string | undefined, mapping: Listen['track_me
       const art = res.ok ? (await res.json())?.thumbnail_url : undefined;
       if (typeof art === 'string') return art;
     } catch {
-      // Art is optional. Fall through to the archive.
+      // Art is optional. Try the next source.
     }
   }
   return mapping?.caa_id && mapping.caa_release_mbid
     ? `https://coverartarchive.org/release/${mapping.caa_release_mbid}/${mapping.caa_id}-250.jpg`
-    : undefined;
+    : findArtByName(song);
 }
 
 export async function getListenBrainzTrack() {
@@ -104,7 +105,7 @@ export async function getListenBrainzTrack() {
     title,
     artist,
     album,
-    albumImageUrl: await findArt(spotifyUrl, mbid_mapping),
+    albumImageUrl: await findArt({ title: title!, artist, durationMs: info?.duration_ms }, spotifyUrl, mbid_mapping),
     songUrl: spotifyUrl ?? `https://open.spotify.com/search/${encodeURIComponent(`${title} ${artist}`.trim())}`,
     durationMs: info?.duration_ms,
     problem,
