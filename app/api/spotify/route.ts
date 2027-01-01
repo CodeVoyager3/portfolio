@@ -7,7 +7,7 @@ import {
   isLastFmConfigured,
   missingLastFmSettings,
 } from '@/lib/spotify';
-import { getListenBrainzTrack, isListenBrainzConfigured } from '@/lib/listenbrainz';
+import { getListenBrainzTrack, isListenBrainzConfigured, liveUrl } from '@/lib/listenbrainz';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -25,6 +25,8 @@ export interface SpotifyTrackResponse {
   configured: boolean;
   /** Why there is no track, for checking /api/spotify in a browser. */
   problem?: string;
+  /** Where the page can read the live song for itself. */
+  liveUrl?: string;
 }
 
 export async function GET() {
@@ -38,9 +40,10 @@ export async function GET() {
       const track = await getListenBrainzTrack();
       if (track) {
         return NextResponse.json<SpotifyTrackResponse>(
-          { ...track, configured: true },
-          // Shared between visitors for a few seconds, to stay within the free rate limit.
-          { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=8, stale-while-revalidate=15' } }
+          { ...track, configured: true, liveUrl },
+          // Shared between visitors for a few seconds, to stay within the free
+          // rate limit. An answer with a problem is never shared: it may be out of date.
+          { headers: { 'Cache-Control': track.problem ? 'no-store' : 'public, max-age=0, s-maxage=4' } }
         );
       }
       problem = 'ListenBrainz has no listens for this username yet';
@@ -155,6 +158,7 @@ export async function GET() {
           isPlaying: false,
           configured: true,
           problem,
+          liveUrl,
         },
         {
           headers: {
@@ -172,6 +176,7 @@ export async function GET() {
     {
       isPlaying: false,
       configured: isListenBrainzConfigured || isLastFmConfigured || isSpotifyConfigured,
+      liveUrl,
       problem,
     },
     {

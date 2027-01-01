@@ -119,6 +119,16 @@ describe('GET /api/spotify', () => {
             })
         })
 
+        it('shares good answers between visitors, but never one with a problem', async () => {
+            await get(env, (u) => (u.includes('/oembed') ? refused() : payload(listen)))
+            const good = await (await import('./route')).GET()
+            expect(good.headers.get('cache-control')).toContain('s-maxage=4')
+            expect((await good.json()).liveUrl).toBe('https://api.listenbrainz.org/1/user/someone/playing-now')
+            await get(env, (u) => (u.includes('playing-now') ? new Response('{}', { status: 500 }) : u.includes('/oembed') ? refused() : payload(listen)))
+            const stale = await (await import('./route')).GET()
+            expect(stale.headers.get('cache-control')).toBe('no-store')
+        })
+
         it('never links anywhere but Spotify', async () => {
             const odd = { track_metadata: { track_name: 'Song', artist_name: 'Artist', additional_info: { origin_url: 'javascript:alert(1)' } } }
             const body = await get(env, () => payload(odd))
