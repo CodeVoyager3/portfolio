@@ -42,3 +42,58 @@ export const featured = [
         tech: ["TypeScript", "Next.js", "Express", "PostgreSQL"],
     },
 ] as const
+
+export interface TeamProject {
+    id: string
+    name: string
+    /** What it was built for. */
+    event: string
+    summary: string
+    tech: string[]
+    /** Left out when the repository is private. */
+    code?: string
+    /** Describes public/projects/<id>.mp4. Add it with the video. */
+    demo?: string
+}
+
+/** Listed on /projects under the featured ones, in this order. All built in a team. */
+export const teamProjects: TeamProject[] = [
+    {
+        id: "unified-hrms",
+        name: "Unified HRMS",
+        event: "MCD hackathon prototype",
+        summary: "Staff management for Delhi’s municipal corporation, with attendance, grievances, payroll and a separate dashboard for each of four roles.",
+        tech: ["React", "Express", "MongoDB", "Node.js"],
+        demo: "Signing in to Unified HRMS as an inspector with sample data, then checking attendance, filtering grievances and opening staff credits",
+    },
+    {
+        id: "itantra",
+        name: "iTantra",
+        event: "Smart India Hackathon 2026",
+        summary: "An Android app for disasters without phone signal. Phones pass SOS alerts and voice messages to each other over Bluetooth and Wi‑Fi Direct, in 10 languages.",
+        tech: ["Kotlin", "Jetpack Compose", "ONNX Runtime"],
+        code: "https://github.com/helo-ayush/iTantra",
+    },
+    {
+        id: "satquery-ai",
+        name: "SatQuery AI",
+        event: "Smart India Hackathon 2026",
+        summary: "Ask questions about satellite images in plain language. An orchestrator checks the images, picks a model for the question and keeps a full trace of each step.",
+        tech: ["Next.js", "FastAPI", "Python", "ONNX Runtime"],
+    },
+    {
+        id: "medichain",
+        name: "MediChain",
+        event: "Code Veda 2.0",
+        summary: "Medical records issued as tokens in the patient’s own wallet, with dashboards for patients, doctors and insurers.",
+        tech: ["React", "Spring Boot", "Solidity", "PostgreSQL"],
+    },
+    {
+        id: "krishi-rakshak",
+        name: "Krishi Rakshak",
+        event: "Team project",
+        summary: "A crop health app for farmers in six languages, with a community board for reporting diseases nearby.",
+        tech: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
+        code: "https://github.com/CodeVoyager3/Krishi-Rakshak",
+    },
+]
