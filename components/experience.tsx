@@ -15,7 +15,7 @@ export function ExperienceSection() {
                 logo="/logos/plotarmour.jpg"
                 name="PlotArmour"
                 href="https://www.plotarmour.in/"
-                detail="Full-stack software engineer, CarXen e-commerce and ERP"
+                detail="Web Development Intern, CarXen e-commerce and ERP"
                 when="Feb 2026 – Present"
                 dark
             />

@@ -12,7 +12,7 @@ export const site = {
 
 export const socials = [
     { label: "GitHub", href: "https://github.com/CodeVoyager3" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/amritesh-kumar-rai" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/amritesh-dev" },
     { label: "X", href: "https://x.com/Amritesh37151" },
     { label: "YouTube", href: "https://www.youtube.com/@amriteshkumarrai9405" },
 ] as const

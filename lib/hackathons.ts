@@ -43,6 +43,7 @@ export const hackathonWins: HackathonWin[] = [
     id: "fossforge",
     hackathon: "FOSS Forge",
     organizer: "Elysian 2025 · GGSIPU",
+    prize: "2nd place",
     date: "2025-10-17",
     headline: 'git commit -m "We did it!" 🔥',
     url: "https://www.linkedin.com/posts/amritesh-dev_git-opensource-foss-activity-7385023711612968960-YEmm",
