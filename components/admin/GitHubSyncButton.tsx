@@ -1,30 +1,26 @@
-'use client';
+"use client"
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { RefreshCw } from "lucide-react"
+import { Button } from "@/components/ui-bits"
+import { cn } from "@/lib/utils"
 
 export function GitHubSyncButton() {
+    const router = useRouter()
     const [syncing, setSyncing] = useState(false)
     const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null)
-    const router = useRouter()
 
-    const handleSync = async () => {
+    const sync = async () => {
         setSyncing(true)
         setResult(null)
         try {
-            const res = await fetch('/api/admin/github-sync', { method: 'POST' })
+            const res = await fetch("/api/admin/github-sync", { method: "POST" })
             const data = await res.json()
-            if (res.ok) {
-                const parts = [`Synced ${data.synced} repos`]
-                if (data.hasToken) parts.push(`${data.pinned} pinned`)
-                setResult({ ok: true, message: parts.join(' · ') })
-                router.refresh()
-            } else {
-                setResult({ ok: false, message: data.error || 'Sync failed' })
-            }
+            setResult(res.ok ? { ok: true, message: `${data.synced} synced` } : { ok: false, message: data.error || "Sync failed" })
+            if (res.ok) router.refresh()
         } catch {
-            setResult({ ok: false, message: 'Sync failed. Check server logs.' })
+            setResult({ ok: false, message: "Sync failed" })
         } finally {
             setSyncing(false)
         }
@@ -32,19 +28,13 @@ export function GitHubSyncButton() {
 
     return (
         <div className="flex items-center gap-3">
-            <button
-                onClick={handleSync}
-                disabled={syncing}
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
-            >
-                <RefreshCw className={`h-4 w-4 ${syncing ? 'animate-spin' : ''}`} />
-                {syncing ? 'Syncing...' : 'Sync from GitHub'}
-            </button>
-            {result && (
-                <span className={`text-sm ${result.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-destructive'}`}>
-                    {result.message}
-                </span>
-            )}
+            <span role="status" className={cn("line-clamp-2 text-right text-xs", result?.ok === false && "text-destructive")}>
+                {result?.message}
+            </span>
+            <Button onClick={sync} disabled={syncing}>
+                <RefreshCw className={cn("size-3.5", syncing && "animate-spin")} aria-hidden="true" />
+                {syncing ? "Syncing" : "Sync"}
+            </Button>
         </div>
     )
 }

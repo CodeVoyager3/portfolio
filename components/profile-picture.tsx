@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- the GitHub avatar is always current, and the photo is already small */
 import { useState } from "react"
+import { Switch } from "@/components/switch"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -29,26 +30,7 @@ export function ProfilePicture() {
                     />
                 </span>
             </span>
-            <button
-                type="button"
-                role="switch"
-                aria-checked={real}
-                aria-label="Show my real photo"
-                onClick={() => setReal(!real)}
-                className={cn(
-                    // The tap area is larger than the switch itself.
-                    "relative h-[1.125rem] w-8 cursor-pointer rounded-full border transition-colors duration-200 after:absolute after:-inset-x-5 after:-inset-y-2",
-                    real ? "border-foreground bg-foreground" : "border-input bg-secondary hover:border-foreground/40"
-                )}
-            >
-                <span
-                    aria-hidden="true"
-                    className={cn(
-                        "absolute top-1/2 left-0.5 size-3 -translate-y-1/2 rounded-full transition-[translate,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
-                        real ? "translate-x-3.5 bg-background" : "bg-muted-foreground"
-                    )}
-                />
-            </button>
+            <Switch checked={real} onChange={setReal} label="Show my real photo" />
         </div>
     )
 }

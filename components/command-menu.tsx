@@ -8,7 +8,7 @@ import { useContact } from "@/components/contact"
 import { lockScroll } from "@/components/smooth-scroll"
 import { featured, site, socials } from "@/lib/site"
 
-const sections = ["About", "Experience", "Projects", "Skills", "Hackathons", "GitHub", "Education"]
+const sections = ["About", "Experience", "Projects", "Skills", "Hackathons", "GitHub", "Education", "Books"]
 
 interface Command {
     group: string
