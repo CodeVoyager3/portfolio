@@ -14,6 +14,7 @@ import {
 import { AnimatedBadge } from "@/components/motion/animated-badge"
 import type { HackathonWin } from "@/lib/hackathons"
 import type { LinkedInEmbedData } from "@/lib/linkedin-embed"
+import { site } from "@/lib/site"
 
 function formatDate(iso?: string | null) {
   if (!iso) return null
@@ -101,9 +102,8 @@ export function LinkedInPostEmbed({
         {/* Post Author Header */}
         <div className="flex items-center gap-2.5 px-4 pt-4">
           <img
-            src="https://github.com/CodeVoyager3.png"
+            src={site.portrait}
             alt={embed?.authorName || "Amritesh Kumar Rai"}
-            referrerPolicy="no-referrer"
             className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-line"
           />
           <div className="min-w-0 flex-1 leading-tight">

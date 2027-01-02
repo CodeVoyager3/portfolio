@@ -6,6 +6,7 @@ import { BookCall } from "@/components/book-call"
 import { useContact } from "@/components/contact"
 import { IndiaFlag } from "@/components/india-flag"
 import { NowPlaying } from "@/components/now-playing"
+import { ProfilePicture } from "@/components/profile-picture"
 import { SceneBanner } from "@/components/scene-banner"
 import { Button, LinkButton } from "@/components/ui-bits"
 import { gsap, motionOk, useGSAP } from "@/lib/gsap"
@@ -20,14 +21,7 @@ export function HeroSection() {
             <SceneBanner />
             <div className="flex flex-col gap-x-6 gap-y-5 px-4 pt-3 pb-6 sm:flex-row sm:items-start sm:justify-between sm:px-6">
                 <div className="flex gap-4">
-                    <span className="size-[4.75rem] shrink-0 rounded-lg border border-line p-[3px]">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- GitHub avatar, always current */}
-                        <img
-                            src={site.avatar}
-                            alt="Amritesh at a desk, seen from behind, with code on two screens"
-                            className="size-full rounded-[5px] bg-secondary object-cover"
-                        />
-                    </span>
+                    <ProfilePicture />
                     <div className="min-w-0">
                         <h1 className="text-xl leading-6 font-semibold tracking-[-0.025em]">{site.name}</h1>
                         <Roles />
