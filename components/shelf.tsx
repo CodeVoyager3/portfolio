@@ -15,7 +15,7 @@ export function Shelf({ books }: { books: Book[] }) {
                 <div className="h-20" />
                 <div className="band h-2!" aria-hidden="true" />
                 <p className="px-4 py-4 text-[0.8125rem] text-muted-foreground sm:px-6">
-                    Nothing here yet. Books go on the shelf once I&apos;ve finished them.
+                    Nothing on the shelf yet.
                 </p>
             </>
         )
@@ -31,15 +31,19 @@ export function Shelf({ books }: { books: Book[] }) {
                 coverRatio={0.76}
                 openGap={13}
             />
-            <p className="truncate px-4 pb-4 text-[0.8125rem] text-muted-foreground sm:px-6">
+            {/* The height is reserved, so nothing below moves when a book is pulled out. */}
+            <div className="min-h-30 px-4 pb-4 text-[0.8125rem] leading-5 text-muted-foreground sm:min-h-16 sm:px-6">
                 {open ? (
                     <>
-                        <span className="font-medium text-foreground">{open.title}</span>, {open.author}
+                        <p>
+                            <span className="font-medium text-foreground">{open.title}</span>, {open.author}
+                        </p>
+                        <p className="mt-1">{open.about}</p>
                     </>
                 ) : (
-                    "Pick a book to see its cover."
+                    <p>Pick a book to see its cover and what it&apos;s about.</p>
                 )}
-            </p>
+            </div>
         </>
     )
 }

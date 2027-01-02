@@ -21,6 +21,10 @@ export async function BooksSection() {
 
     return (
         <Section id="books" title="Books" action={books.length > 0 && `${books.length} read`}>
+            <p className="px-4 pt-5 text-sm leading-6 text-muted-foreground sm:px-6">
+                Docs and tutorials show me how to use a tool. Books are where I learn why it works, mostly around AI and the
+                systems behind it. One goes on this shelf only after I&apos;ve finished it.
+            </p>
             <Shelf books={books} />
         </Section>
     )
