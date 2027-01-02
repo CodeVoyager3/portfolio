@@ -76,18 +76,19 @@ export const teamProjects: TeamProject[] = [
         demo: "Two phones in flight mode using iTantra: one sends an SOS, the other finds it on a map, and they talk in Hindi and English with live translation",
     },
     {
+        id: "medichain",
+        name: "MediChain",
+        event: "Code Veda 2.0",
+        summary: "Encrypted medical records that live in the patient’s own wallet. Patients choose who can open each one and for how long, and insurers can check that it is genuine.",
+        tech: ["React", "Spring Boot", "Solidity", "PostgreSQL"],
+        demo: "MediChain with sample data: a doctor issues an encrypted record, the patient shares it for a day, the doctor opens it, and an insurer verifies it",
+    },
+    {
         id: "satquery-ai",
         name: "SatQuery AI",
         event: "Smart India Hackathon 2026",
         summary: "Ask questions about satellite images in plain language. An orchestrator checks the images, picks a model for the question and keeps a full trace of each step.",
         tech: ["Next.js", "FastAPI", "Python", "ONNX Runtime"],
-    },
-    {
-        id: "medichain",
-        name: "MediChain",
-        event: "Code Veda 2.0",
-        summary: "Medical records issued as tokens in the patient’s own wallet, with dashboards for patients, doctors and insurers.",
-        tech: ["React", "Spring Boot", "Solidity", "PostgreSQL"],
     },
     {
         id: "krishi-rakshak",
