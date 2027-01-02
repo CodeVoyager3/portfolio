@@ -1,10 +1,10 @@
 "use client"
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react"
+import { createContext, useCallback, useContext, useRef, useState, type FormEvent, type ReactNode } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Loader2, X } from "lucide-react"
-import { lockScroll } from "@/components/smooth-scroll"
 import { Button } from "@/components/ui-bits"
+import { useModal } from "@/lib/hooks/use-modal"
 
 const ContactContext = createContext<() => void>(() => {})
 
@@ -31,33 +31,7 @@ function ContactDialog({ onClose }: { onClose: () => void }) {
     const panel = useRef<HTMLDivElement>(null)
     const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle")
 
-    // Focus moves in, stays in, and goes back where it came from.
-    useEffect(() => {
-        const opener = document.activeElement as HTMLElement | null
-        lockScroll(true)
-        panel.current?.querySelector<HTMLElement>("input")?.focus()
-
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") return onClose()
-            if (e.key !== "Tab" || !panel.current) return
-            const items = [...panel.current.querySelectorAll<HTMLElement>("button:not(:disabled), input, textarea")]
-            const first = items[0]
-            const last = items[items.length - 1]
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault()
-                last?.focus()
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault()
-                first?.focus()
-            }
-        }
-        window.addEventListener("keydown", onKey)
-        return () => {
-            window.removeEventListener("keydown", onKey)
-            lockScroll(false)
-            opener?.focus()
-        }
-    }, [onClose])
+    useModal(panel, onClose, "input")
 
     async function send(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
