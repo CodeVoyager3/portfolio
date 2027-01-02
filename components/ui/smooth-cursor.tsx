@@ -213,12 +213,23 @@ export function SmoothCursor({
       })
     }
 
+    // Inside another site's frame the browser shows its own cursor and sends us no
+    // moves, so ours would freeze on top of it.
+    const hideOverFrames = (e: PointerEvent) => {
+      if (!(e.composedPath()[0] instanceof HTMLIFrameElement)) return
+      if (rafId) cancelAnimationFrame(rafId)
+      rafId = 0
+      setIsVisible(false)
+    }
+
     document.body.style.cursor = "none"
+    window.addEventListener("pointerover", hideOverFrames, { passive: true })
     window.addEventListener("pointermove", throttledPointerMove, {
       passive: true,
     })
 
     return () => {
+      window.removeEventListener("pointerover", hideOverFrames)
       window.removeEventListener("pointermove", throttledPointerMove)
       document.body.style.cursor = "auto"
       if (rafId) cancelAnimationFrame(rafId)

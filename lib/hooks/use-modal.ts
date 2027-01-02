@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react"
 import { lockScroll } from "@/components/smooth-scroll"
 
-const FOCUSABLE = "button:not(:disabled), input, textarea, video[controls]"
+const FOCUSABLE = "button:not(:disabled), input, textarea, video[controls], iframe, a[href]"
 
 /**
  * What every pop-up needs: the page behind stays still, focus moves to `first`, stays
