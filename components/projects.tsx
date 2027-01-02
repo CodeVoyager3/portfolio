@@ -12,10 +12,10 @@ export const pill =
     "inline-flex h-6 items-center gap-1 rounded-md border border-line px-1.5 text-xs font-medium transition-colors hover:border-foreground/30 hover:bg-secondary"
 
 /** A demo on the pixel sky. Its video and poster are public/projects/<id>. */
-export function DemoFrame({ id, demo }: { id: string; demo: string }) {
+export function DemoFrame({ id, name, demo }: { id: string; name: string; demo: string }) {
     return (
         <div className="relative overflow-hidden rounded-lg border border-line bg-[url(/projects/sky-day.png)] bg-cover bg-center px-5 py-4 dark:bg-[url(/projects/sky-night.png)]">
-            <DemoVideo src={`/projects/${id}.mp4`} poster={`/projects/${id}.webp`} label={demo} />
+            <DemoVideo src={`/projects/${id}.mp4`} poster={`/projects/${id}.webp`} name={name} label={demo} />
         </div>
     )
 }
@@ -39,7 +39,7 @@ export function FeaturedProjects() {
         <div className="grid sm:grid-cols-2">
             {featured.map(({ id, name, summary, live, code, demo, tech }) => (
                 <article key={id} className="group border-line p-4 max-sm:not-first:border-t sm:not-first:border-l">
-                    <DemoFrame id={id} demo={demo} />
+                    <DemoFrame id={id} name={name} demo={demo} />
                     <div className="mt-3 flex items-center justify-between gap-3">
                         <h3 className="text-[0.9375rem] font-semibold tracking-tight">
                             <a href={live} {...out} className="link decoration-transparent">

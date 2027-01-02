@@ -15,7 +15,7 @@ export function ProjectsIndex() {
                         key={id}
                         className={`group border-line not-first:border-t ${demo ? "p-4 sm:grid sm:grid-cols-2 sm:items-center sm:gap-6" : "px-4 py-5 sm:px-6"}`}
                     >
-                        {demo && <DemoFrame id={id} demo={demo} />}
+                        {demo && <DemoFrame id={id} name={name} demo={demo} />}
                         <div className={demo ? "max-sm:mt-3 sm:pr-2" : ""}>
                             <div className="flex items-center justify-between gap-3">
                                 <h3 className="text-[0.9375rem] font-semibold tracking-tight">{name}</h3>
