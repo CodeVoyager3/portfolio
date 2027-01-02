@@ -1,6 +1,7 @@
 "use client"
 
 import { BookCall } from "@/components/book-call"
+import { CoffeeButton } from "@/components/coffee-button"
 import { useContact } from "@/components/contact"
 import { Button } from "@/components/ui-bits"
 import { VisitorCount } from "@/components/visitor-count"
@@ -19,12 +20,13 @@ export function Footer() {
                     <Button onClick={openContact}>Send a message</Button>
                 </div>
             </div>
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line px-4 py-5 sm:px-6">
+                <p className="text-[0.8125rem] text-muted-foreground">If something here helped you, you can keep me awake for the next one.</p>
+                <CoffeeButton />
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line px-4 py-4 font-mono text-xs leading-5 text-muted-foreground sm:px-6">
                 <p>© {new Date().getFullYear()} {site.name}</p>
                 <VisitorCount />
-                <a href={site.coffee} target="_blank" rel="noopener noreferrer" className="link">
-                    Buy me a coffee
-                </a>
             </div>
         </footer>
     )

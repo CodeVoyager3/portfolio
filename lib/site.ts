@@ -9,7 +9,7 @@ export const site = {
     /** Cal.com event the "Book a call" buttons open. */
     booking: "https://cal.com/amritesh-tricue/15min",
     githubUser: "CodeVoyager3",
-    coffee: "https://buymeacoffee.com/amritesh-dev",
+    coffee: "https://buymeacoffee.com/amriteshkuy",
 } as const
 
 export const socials = [

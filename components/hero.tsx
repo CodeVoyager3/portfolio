@@ -4,6 +4,7 @@ import { useRef, useSyncExternalStore } from "react"
 import { CalendarDays, FileText, Mail } from "lucide-react"
 import { BookCall } from "@/components/book-call"
 import { useContact } from "@/components/contact"
+import { IndiaFlag } from "@/components/india-flag"
 import { NowPlaying } from "@/components/now-playing"
 import { SceneBanner } from "@/components/scene-banner"
 import { Button, LinkButton } from "@/components/ui-bits"
@@ -120,7 +121,11 @@ function Status() {
                 <span className="mr-2 inline-block size-1.5 rounded-full bg-chart-1 align-middle" aria-hidden="true" />
                 Open to roles and internships
             </li>
-            <li>New Delhi{time && `, ${time}`}</li>
+            <li>
+                <IndiaFlag className="mr-2 -translate-y-px align-middle" />
+                New Delhi<span className="sr-only">, India</span>
+                {time && `, ${time}`}
+            </li>
         </ul>
     )
 }
