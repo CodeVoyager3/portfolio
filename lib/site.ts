@@ -6,13 +6,15 @@ export const site = {
     roles: ["Full-stack AI engineer", "Open-source contributor", "CS student at MAIT"],
     avatar: "https://github.com/CodeVoyager3.png",
     resume: "/api/resume",
+    /** Cal.com event the "Book a call" buttons open. */
+    booking: "https://cal.com/amritesh-tricue/15min",
     githubUser: "CodeVoyager3",
     coffee: "https://buymeacoffee.com/amritesh-dev",
 } as const
 
 export const socials = [
     { label: "GitHub", href: "https://github.com/CodeVoyager3" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/amritesh-kumar-rai" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/amritesh-dev" },
     { label: "X", href: "https://x.com/Amritesh37151" },
     { label: "YouTube", href: "https://www.youtube.com/@amriteshkumarrai9405" },
 ] as const

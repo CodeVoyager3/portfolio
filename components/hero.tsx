@@ -1,7 +1,8 @@
 "use client"
 
 import { useRef, useSyncExternalStore } from "react"
-import { FileText, Mail } from "lucide-react"
+import { CalendarDays, FileText, Mail } from "lucide-react"
+import { BookCall } from "@/components/book-call"
 import { useContact } from "@/components/contact"
 import { NowPlaying } from "@/components/now-playing"
 import { SceneBanner } from "@/components/scene-banner"
@@ -34,9 +35,14 @@ export function HeroSection() {
                                 <FileText className="size-3.5" aria-hidden="true" />
                                 Résumé
                             </LinkButton>
-                            <Button onClick={openContact}>
+                            <BookCall>
+                                <CalendarDays className="size-3.5" aria-hidden="true" />
+                                Book a call
+                            </BookCall>
+                            {/* No room on a phone, where Contact is just below. */}
+                            <Button onClick={openContact} className="max-sm:hidden">
                                 <Mail className="size-3.5" aria-hidden="true" />
-                                Send a message
+                                Message
                             </Button>
                         </div>
                     </div>

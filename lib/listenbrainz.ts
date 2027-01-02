@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { findArtByName, type Song } from '@/lib/album-art';
+import { toSong, type Listen } from '@/lib/live-song';
 
 /**
  * Free source for live Spotify listening. ListenBrainz watches the connected
@@ -12,15 +13,8 @@ const TIMEOUT = 5000;
 
 export const isListenBrainzConfigured = Boolean(username);
 
-interface Listen {
-  track_metadata: {
-    track_name?: string;
-    artist_name?: string;
-    release_name?: string;
-    additional_info?: { origin_url?: string; spotify_id?: string; duration_ms?: number };
-    mbid_mapping?: { caa_id?: number; caa_release_mbid?: string };
-  };
-}
+/** Where a visitor's browser can read the live song for itself. */
+export const liveUrl = username ? `${API}/${encodeURIComponent(username)}/playing-now` : undefined;
 
 const BROWSER_CHECK = 'ListenBrainz sent a browser check instead of data';
 const headers: Record<string, string> = { Accept: 'application/json', 'User-Agent': 'now-playing-widget/1.0' };
@@ -56,10 +50,8 @@ const lastListen = unstable_cache(
   { revalidate: 30 }
 );
 
-const isSpotifyTrack = (url?: string) => Boolean(url?.startsWith('https://open.spotify.com/track/'));
-
 /** Album art: Spotify's public embed data, the Cover Art Archive, then a search by name. */
-async function findArt(song: Song, spotifyUrl: string | undefined, mapping: Listen['track_metadata']['mbid_mapping']) {
+export async function findArt(song: Song, spotifyUrl?: string, mapping?: Listen['track_metadata']['mbid_mapping']) {
   if (spotifyUrl) {
     try {
       const res = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(spotifyUrl)}`, {
@@ -86,28 +78,23 @@ export async function getListenBrainzTrack() {
     problem = err instanceof Error ? err.message : 'ListenBrainz playing-now failed';
     return undefined;
   });
-  if (playing && !playing.track_metadata?.track_name) {
+  if (playing && !toSong(playing)) {
     problem = 'ListenBrainz sent a playing song without a name';
     playing = undefined;
   }
   const listen = playing ?? (await lastListen());
-  if (!listen?.track_metadata?.track_name) {
+  const song = toSong(listen);
+  if (!listen || !song) {
     if (problem) throw new Error(problem);
     return null;
   }
 
-  const { track_name: title, artist_name: artist = '', release_name: album, additional_info: info, mbid_mapping } = listen.track_metadata;
-  const spotifyUrl = [info?.origin_url, info?.spotify_id].find(isSpotifyTrack);
-
+  const { spotifyUrl, ...shown } = song;
   return {
+    ...shown,
     isPlaying: Boolean(playing),
     isRecentlyPlayed: !playing,
-    title,
-    artist,
-    album,
-    albumImageUrl: await findArt({ title: title!, artist, durationMs: info?.duration_ms }, spotifyUrl, mbid_mapping),
-    songUrl: spotifyUrl ?? `https://open.spotify.com/search/${encodeURIComponent(`${title} ${artist}`.trim())}`,
-    durationMs: info?.duration_ms,
+    albumImageUrl: await findArt(song, spotifyUrl, listen.track_metadata.mbid_mapping),
     problem,
   };
 }

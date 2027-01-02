@@ -19,8 +19,9 @@ export function AboutSection() {
                     you merge it.
                 </li>
                 <li>
-                    At <a href="https://www.plotarmour.in/" {...out}>PlotArmour</a>, I designed and built CarXen, an
-                    e&#8209;commerce platform for retail and wholesale, with a 32&#8209;module ERP console behind it.
+                    As a web development intern at{" "}
+                    <a href="https://www.plotarmour.in/" {...out}>PlotArmour</a>, I build the APIs and React interfaces for
+                    CarXen, an e&#8209;commerce platform for retail and wholesale, tied to a 32&#8209;module ERP console.
                 </li>
                 <li>
                     Away from the keyboard I play football and follow the Champions League. My favourite player is Mbappé.
