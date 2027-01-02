@@ -65,6 +65,7 @@ function Palette({ onClose, onToggleTheme }: { onClose: () => void; onToggleThem
             { group: "Pages", label: "Hackathon posts", run: () => router.push("/hackathons") },
             ...featured.map((p) => ({ group: "Open", label: `${p.name} live`, run: visit(p.live) })),
             { group: "Open", label: "Résumé", run: visit(site.resume) },
+            { group: "Open", label: "Buy me a coffee", run: visit(site.coffee) },
             ...socials.map((s) => ({ group: "Open", label: s.label, run: visit(s.href) })),
             { group: "Do", label: "Book a call", run: openBooking },
             { group: "Do", label: "Send a message", run: openContact },

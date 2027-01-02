@@ -5,11 +5,13 @@ export const site = {
     shortName: "Amritesh",
     roles: ["Full-stack AI engineer", "Open-source contributor", "CS student at MAIT"],
     avatar: "https://github.com/CodeVoyager3.png",
+    /** The LinkedIn photo. Replace public/portrait.webp when it changes there. */
+    portrait: "/portrait.webp",
     resume: "/api/resume",
     /** Cal.com event the "Book a call" buttons open. */
     booking: "https://cal.com/amritesh-tricue/15min",
     githubUser: "CodeVoyager3",
-    coffee: "https://buymeacoffee.com/amritesh-dev",
+    coffee: "https://buymeacoffee.com/amriteshkuy",
 } as const
 
 export const socials = [

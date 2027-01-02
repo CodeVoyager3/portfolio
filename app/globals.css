@@ -67,12 +67,6 @@
   --color-3: oklch(65% 0.19 85);
   --color-4: oklch(55% 0.16 45);
   --color-5: oklch(90.7% 0.231 133);
-  --graph-accent: oklch(0.5 0.18 255);
-  --graph-accent-2: oklch(0.58 0.14 70);
-  --graph-accent-3: oklch(0.5 0.12 165);
-  --graph-frame: oklch(0.205 0 0 / 0.28);
-  --graph-muted: oklch(0.52 0 0);
-  --graph-faint: oklch(0.82 0 0);
   --contrast-14: oklch(0.88 0 0);
   --contrast-23: oklch(0.76 0 0);
   --contrast-45: oklch(0.48 0 0);
@@ -185,12 +179,6 @@
   --color-3: oklch(65% 0.19 85);
   --color-4: oklch(55% 0.16 45);
   --color-5: oklch(90.7% 0.231 133);
-  --graph-accent: oklch(0.7 0.12 255);
-  --graph-accent-2: oklch(0.78 0.12 70);
-  --graph-accent-3: oklch(0.78 0.1 165);
-  --graph-frame: oklch(0.48 0 0);
-  --graph-muted: oklch(0.6 0 0);
-  --graph-faint: oklch(0.28 0 0);
   --contrast-14: oklch(0.22 0 0);
   --contrast-23: oklch(0.34 0 0);
   --contrast-45: oklch(0.62 0 0);
@@ -374,12 +362,6 @@
     background-position: 200%;
     }
   }
-  --color-graph-accent: var(--graph-accent);
-  --color-graph-accent-2: var(--graph-accent-2);
-  --color-graph-accent-3: var(--graph-accent-3);
-  --color-graph-frame: var(--graph-frame);
-  --color-graph-muted: var(--graph-muted);
-  --color-graph-faint: var(--graph-faint);
   --color-contrast-14: var(--contrast-14);
   --color-contrast-23: var(--contrast-23);
   --color-contrast-45: var(--contrast-45);
@@ -547,36 +529,44 @@
 
 /* Yearly GitHub contribution heatmap: one blue ramp */
 :root {
-  --graph-accent: #1d4f9e;
-  --graph-accent-2: #a9ccf4;
-  --graph-accent-3: #4f8fe0;
-  --graph-frame: #dcdcdc;
-  --graph-muted: #666666;
+  --heat-0: #eef0f2;
+  --heat-1: #c9def8;
+  --heat-2: #8ab8ef;
+  --heat-3: #4586dc;
+  --heat-4: #1d4f9e;
 }
 
 .dark {
-  --graph-accent: #a9ccf8;
-  --graph-accent-2: #234a7d;
-  --graph-accent-3: #4f8fe0;
-  --graph-frame: #2a2a2a;
-  --graph-muted: #8c8c8c;
+  --heat-0: #191a1c;
+  --heat-1: #1a3152;
+  --heat-2: #27548f;
+  --heat-3: #4f8fe0;
+  --heat-4: #a9ccf8;
 }
 
-@utility graph-frame {
-    background-image: repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px), repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px), repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px), repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
-    background-position: 0 0, 100% 0, 0 100%, 0 0;
-    background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+/* Steam over the cup on the coffee button, only while it is hovered */
+.coffee-steam {
+  opacity: 0;
 }
 
-@utility graph-rule {
-    height: 1px;
-    background-image: repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px);
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(3px); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-3px); }
 }
 
-@utility graph-rule-y {
-    width: 1px;
-    background-image: repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
+@media (prefers-reduced-motion: no-preference) {
+  .group\/coffee:is(:hover, :focus-visible) .coffee-steam path {
+    animation: steam 1.3s ease-in-out infinite both;
+  }
+
+  .group\/coffee:is(:hover, :focus-visible) .coffee-steam {
+    opacity: 1;
+  }
+
+  .coffee-steam path:last-child {
+    animation-delay: 0.35s !important;
+  }
 }
 
 /* ---------- Page frame ---------- */
