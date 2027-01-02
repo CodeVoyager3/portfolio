@@ -64,7 +64,7 @@ export const teamProjects: TeamProject[] = [
         event: "MCD hackathon prototype",
         summary: "Staff management for Delhi’s municipal corporation, with attendance, grievances, payroll and a separate dashboard for each of four roles.",
         tech: ["React", "Express", "MongoDB", "Node.js"],
-        demo: "Signing in to Unified HRMS as an inspector with sample data, then checking attendance, filtering grievances and opening staff credits",
+        demo: "Unified HRMS with sample data: a worker reports a blocked drain, the inspector resolves it, and the commissioner compares zones and finances",
     },
     {
         id: "itantra",
@@ -73,6 +73,7 @@ export const teamProjects: TeamProject[] = [
         summary: "An Android app for disasters without phone signal. Phones pass SOS alerts and voice messages to each other over Bluetooth and Wi‑Fi Direct, in 10 languages.",
         tech: ["Kotlin", "Jetpack Compose", "ONNX Runtime"],
         code: "https://github.com/helo-ayush/iTantra",
+        demo: "Two phones in flight mode using iTantra: one sends an SOS, the other finds it on a map, and they talk in Hindi and English with live translation",
     },
     {
         id: "satquery-ai",
