@@ -6,6 +6,8 @@ export const site = {
     roles: ["Full-stack AI engineer", "Open-source contributor", "CS student at MAIT"],
     avatar: "https://github.com/CodeVoyager3.png",
     resume: "/api/resume",
+    /** Cal.com event the "Book a call" buttons open. */
+    booking: "https://cal.com/amritesh-tricue/15min",
     githubUser: "CodeVoyager3",
     coffee: "https://buymeacoffee.com/amritesh-dev",
 } as const

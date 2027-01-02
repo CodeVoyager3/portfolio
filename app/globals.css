@@ -688,3 +688,8 @@ html.lenis body {
     animation: none !important;
   }
 }
+
+/* The site hides the system cursor for its own, which cannot be seen above Cal.com's popup. */
+cal-modal-box {
+  cursor: auto;
+}

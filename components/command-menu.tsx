@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Search } from "lucide-react"
+import { useBooking } from "@/components/book-call"
 import { useContact } from "@/components/contact"
 import { lockScroll } from "@/components/smooth-scroll"
 import { featured, site, socials } from "@/lib/site"
@@ -50,6 +51,7 @@ export function CommandMenu({ onToggleTheme }: { onToggleTheme: () => void }) {
 function Palette({ onClose, onToggleTheme }: { onClose: () => void; onToggleTheme: () => void }) {
     const router = useRouter()
     const openContact = useContact()
+    const openBooking = useBooking()
     const input = useRef<HTMLInputElement>(null)
     const list = useRef<HTMLUListElement>(null)
     const [query, setQuery] = useState("")
@@ -64,10 +66,11 @@ function Palette({ onClose, onToggleTheme }: { onClose: () => void; onToggleThem
             ...featured.map((p) => ({ group: "Open", label: `${p.name} live`, run: visit(p.live) })),
             { group: "Open", label: "Résumé", run: visit(site.resume) },
             ...socials.map((s) => ({ group: "Open", label: s.label, run: visit(s.href) })),
+            { group: "Do", label: "Book a call", run: openBooking },
             { group: "Do", label: "Send a message", run: openContact },
             { group: "Do", label: "Switch theme", run: onToggleTheme },
         ]
-    }, [router, openContact, onToggleTheme])
+    }, [router, openContact, openBooking, onToggleTheme])
 
     const shown = commands.filter((c) => `${c.group} ${c.label}`.toLowerCase().includes(query.trim().toLowerCase()))
 
