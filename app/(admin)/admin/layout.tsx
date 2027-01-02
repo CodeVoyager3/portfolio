@@ -1,7 +1,7 @@
 
 import { auth, currentUser } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
-import AdminLayoutClient from './AdminLayoutClient';
+import { AdminHeader } from '@/components/admin/AdminHeader';
 
 export default async function AdminLayout({
     children,
@@ -23,8 +23,12 @@ export default async function AdminLayout({
     }
 
     return (
-        <AdminLayoutClient>
-            {children}
-        </AdminLayoutClient>
+        <>
+            <div className="gutters" aria-hidden="true" />
+            <div className="sheet min-h-screen">
+                <AdminHeader />
+                <main className="pb-16">{children}</main>
+            </div>
+        </>
     );
 }

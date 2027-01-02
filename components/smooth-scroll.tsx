@@ -18,7 +18,7 @@ export function lockScroll(locked: boolean) {
 /** Lenis drives the scroll, GSAP's ticker drives Lenis, ScrollTrigger listens. */
 export function SmoothScroll() {
     const pathname = usePathname()
-    // The admin area scrolls inside its own panel.
+    // Plain scrolling where there is work to do or a form to fill in.
     const enabled = !/^\/(admin|login|sign-up)/.test(pathname ?? "")
 
     useEffect(() => {
