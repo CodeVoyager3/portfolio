@@ -1,63 +1,37 @@
-import { ArrowUpRight, Star } from "lucide-react"
-import { FeaturedProjects } from "@/components/projects"
+import { FaGithub } from "react-icons/fa6"
+import { DemoFrame, FeaturedProjects, pill, TechTags } from "@/components/projects"
 import { Section } from "@/components/section"
-import { featured, socials } from "@/lib/site"
-import type { GitHubProject } from "@/types"
+import { teamProjects } from "@/lib/site"
 
-const isFeatured = (name: string) => featured.some((p) => p.repo.toLowerCase() === name.toLowerCase())
-
-export function ProjectsIndex({ projects }: { projects: GitHubProject[] }) {
-    const rest = projects.filter((p) => !isFeatured(p.name))
-
+export function ProjectsIndex() {
     return (
         <>
             <Section as="h1" id="all-projects" title="Projects">
                 <FeaturedProjects />
             </Section>
-            <Section
-                id="more-projects"
-                title="More on GitHub"
-                action={
-                    <a href={socials[0].href} target="_blank" rel="noopener noreferrer" className="link">
-                        Profile
-                    </a>
-                }
-            >
-                {rest.length > 0 ? (
-                    <ul>
-                        {rest.map(({ repoId, name, description, homepage, url, language, stars }) => (
-                            <li key={repoId} className="group relative border-line px-4 py-3.5 transition-colors not-first:border-t hover:bg-secondary/60 sm:px-6">
-                                <div className="flex items-baseline justify-between gap-4">
-                                    <h3 className="min-w-0 text-sm font-medium break-words">
-                                        <a href={/^https?:\/\//.test(homepage) ? homepage : url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
-                                            {name}
-                                        </a>
-                                        <ArrowUpRight className="ml-1 inline size-3.5 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-                                    </h3>
-                                    <p className="flex shrink-0 items-center gap-3 font-mono text-xs text-muted-foreground">
-                                        {stars > 0 && (
-                                            <span className="inline-flex items-center gap-1">
-                                                <Star className="size-3" aria-hidden="true" />
-                                                {stars}
-                                                <span className="sr-only">stars</span>
-                                            </span>
-                                        )}
-                                        {language}
-                                    </p>
-                                </div>
-                                {description && <p className="mt-0.5 line-clamp-2 text-[0.8125rem] leading-[1.55] text-muted-foreground">{description}</p>}
-                            </li>
-                        ))}
-                    </ul>
-                ) : (
-                    <p className="px-4 py-5 text-sm text-muted-foreground sm:px-6">
-                        The rest of the list isn&apos;t loading right now. Everything is on{" "}
-                        <a href={socials[0].href} target="_blank" rel="noopener noreferrer" className="link text-foreground">
-                            my GitHub
-                        </a>
-                        .
-                    </p>
-                )}
+            <Section id="team-projects" title="Built in a team">
+                {teamProjects.map(({ id, name, event, summary, tech, code, demo }) => (
+                    <article
+                        key={id}
+                        className={`group border-line not-first:border-t ${demo ? "p-4 sm:grid sm:grid-cols-2 sm:items-center sm:gap-6" : "px-4 py-5 sm:px-6"}`}
+                    >
+                        {demo && <DemoFrame id={id} demo={demo} />}
+                        <div className={demo ? "max-sm:mt-3 sm:pr-2" : ""}>
+                            <div className="flex items-center justify-between gap-3">
+                                <h3 className="text-[0.9375rem] font-semibold tracking-tight">{name}</h3>
+                                {code && (
+                                    <a href={code} target="_blank" rel="noopener noreferrer" className={pill} aria-label={`${name}, code on GitHub`}>
+                                        <FaGithub className="size-3" aria-hidden="true" />
+                                        Code
+                                    </a>
+                                )}
+                            </div>
+                            <p className="mt-0.5 font-mono text-xs text-muted-foreground">{event}</p>
+                            <p className="mt-2 max-w-[38rem] text-[0.8125rem] leading-[1.55] text-muted-foreground">{summary}</p>
+                            <TechTags tech={tech} />
+                        </div>
+                    </article>
+                ))}
             </Section>
         </>
     )

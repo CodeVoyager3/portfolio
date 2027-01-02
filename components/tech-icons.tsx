@@ -1,8 +1,8 @@
 import type { IconType } from "react-icons"
 import {
-    SiC, SiCplusplus, SiCss3, SiDocker, SiExpress, SiFastapi, SiGit, SiGithub, SiGithubactions, SiHtml5, SiJavascript,
+    SiC, SiCplusplus, SiCss3, SiDocker, SiExpress, SiFastapi, SiGit, SiGithub, SiGithubactions, SiHtml5, SiJavascript, SiJetpackcompose, SiKotlin,
     SiLangchain, SiMongodb, SiNextdotjs, SiNodedotjs, SiOnnx, SiPostgresql, SiPostman, SiPrisma, SiPython, SiReact,
-    SiRedis, SiSupabase, SiTailwindcss, SiTypescript, SiVercel, SiWebassembly,
+    SiRedis, SiSolidity, SiSpringboot, SiSupabase, SiTailwindcss, SiTypescript, SiVercel, SiWebassembly,
 } from "react-icons/si"
 
 /** Same skills and order as the résumé. Marks without a colour are black or white, so they follow the text. */
@@ -38,8 +38,16 @@ const icons: Record<string, [IconType, string?]> = {
 
 export const skills = Object.keys(icons)
 
+/** Used in team projects, but not claimed as skills. */
+const projectIcons: typeof icons = {
+    Kotlin: [SiKotlin, "#8b5cf6"],
+    "Jetpack Compose": [SiJetpackcompose, "#4285f4"],
+    "Spring Boot": [SiSpringboot, "#6db33f"],
+    Solidity: [SiSolidity],
+}
+
 export function TechIcon({ name }: { name: string }) {
-    const entry = icons[name]
+    const entry = icons[name] ?? projectIcons[name]
     if (!entry) return null
     const [Icon, color] = entry
     return <Icon aria-hidden="true" className="size-3 shrink-0" style={color ? { color } : undefined} />
